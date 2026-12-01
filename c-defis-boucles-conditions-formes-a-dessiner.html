@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="27 défis progressifs en C pour pratiquer les boucles, conditions, caractères et formes avec GCC.">
+  <title>Défis C : boucles et formes | Atelier de programmation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header"><a class="site-name" href="index.html">Atelier de programmation</a></header>
+  <main class="exercise-page markdown-body">
+    <a class="back-link" href="index.html">← Accueil</a>
+    <p class="eyebrow">Entraînement en C</p>
+    <h1>Défis C : boucles, conditions et formes</h1>
+    <p>27 exercices progressifs pour pratiquer les variables, les conditions, les boucles simples et imbriquées, <code>break</code>, <code>continue</code> et l’affichage avec <code>printf</code>. Compatible GCC sous Ubuntu 22, 24 ou 26 LTS.</p>
+    <nav aria-label="Sommaire des défis"><h2>Sommaire</h2><ol class="challenge-index">
+      <li><a href="#defi-01">Défi 01 — Sauter une valeur avec continue</a></li>
+      <li><a href="#defi-02">Défi 02 — Arrêter une boucle avec break</a></li>
+      <li><a href="#defi-03">Défi 03 — Dessiner un rectangle plein</a></li>
+      <li><a href="#defi-04">Défi 04 — Dessiner un carré plein</a></li>
+      <li><a href="#defi-05">Défi 05 — Dessiner un triangle croissant</a></li>
+      <li><a href="#defi-06">Défi 06 — Dessiner un triangle décroissant</a></li>
+      <li><a href="#defi-07">Défi 07 — Dessiner un triangle aligné à droite</a></li>
+      <li><a href="#defi-08">Défi 08 — Dessiner une pyramide</a></li>
+      <li><a href="#defi-09">Défi 09 — Dessiner un rectangle creux</a></li>
+      <li><a href="#defi-10">Défi 10 — Dessiner un damier</a></li>
+      <li><a href="#defi-11">Défi 11 — Dessiner un rectangle avec des constantes</a></li>
+      <li><a href="#defi-12">Défi 12 — Afficher l’alphabet en minuscules</a></li>
+      <li><a href="#defi-13">Défi 13 — Afficher l’alphabet en majuscules</a></li>
+      <li><a href="#defi-14">Défi 14 — Lire l’alphabet à l’envers</a></li>
+      <li><a href="#defi-15">Défi 15 — Éviter les cases piégées</a></li>
+      <li><a href="#defi-16">Défi 16 — Lancer le compte à rebours</a></li>
+      <li><a href="#defi-17">Défi 17 — Construire un triangle de chiffres</a></li>
+      <li><a href="#defi-18">Défi 18 — Créer une mini-table de multiplication</a></li>
+      <li><a href="#defi-19">Défi 19 — Colorier un damier de six cases</a></li>
+      <li><a href="#defi-20">Défi 20 — Dessiner un carré creux</a></li>
+      <li><a href="#defi-21">Défi 21 — Dessiner un triangle renversé aligné à droite</a></li>
+      <li><a href="#defi-22">Défi 22 — Faire pousser un sapin</a></li>
+      <li><a href="#defi-23">Défi 23 — Dessiner une échelle en alternant les symboles</a></li>
+      <li><a href="#defi-24">Défi 24 — Jouer à FizzBuzz</a></li>
+      <li><a href="#defi-25">Défi 25 — Ramasser les étoiles sans tomber sur les pièges</a></li>
+      <li><a href="#defi-26">Défi 26 — Faire clignoter un signal avec do while</a></li>
+      <li><a href="#defi-27">Défi 27 — Dessiner une fusée</a></li>
+    </ol></nav>
+    <section class="exercise-card" id="defi-01">
+      <h2>Défi 01 — Sauter une valeur avec continue</h2>
+      <p>Écris un programme autonome qui parcourt les entiers de 1 à 6 dans l’ordre. Utilise une boucle for. Lorsque la boucle atteint 3, utilise continue pour passer directement au tour suivant sans afficher cette valeur. Affiche chaque autre entier suivi d’un espace, puis termine par un retour à la ligne. Le résultat doit correspondre exactement à la sortie attendue.</p>
+      <p><strong>Fichier :</strong></p><p><code>defi-01.c</code></p>
+      <p><strong>Compilation :</strong></p><pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-01.c -o defi-01</code></pre>
+      <p><strong>Exécution :</strong></p><pre><code>./defi-01</code></pre>
+      <h3>Sortie attendue</h3><pre><code>1 2 4 5 6</code></pre>
+    </section>
+    <section class="exercise-card" id="defi-02">
+      <h2>Défi 02 — Arrêter une boucle avec break</h2>
+      <p>Écris un programme qui examine les entiers de 1 à 6 avec une boucle for. Dès que la valeur courante atteint 5, arrête immédiatement la boucle avec break. Affiche les valeurs rencontrées avant l’arrêt, séparées par un espace, puis ajoute un retour à la ligne. La valeur 5 ne doit donc pas apparaître.</p>
+      <p><strong>Fichier :</strong></p><p><code>defi-02.c</code></p>
+      <p><strong>Compilation :</strong></p><pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-02.c -o defi-02</code></pre>
+      <p><strong>Exécution :</strong></p><pre><code>./defi-02</code></pre>
+      <h3>Sortie attendue</h3><pre><code>1 2 3 4</code></pre>
+    </section>
+    <section class="exercise-card" id="defi-03">
+      <h2>Défi 03 — Dessiner un rectangle plein</h2>
+      <p>Dessine un rectangle plein de 5 colonnes et de 3 lignes avec le caractère *. Utilise deux boucles for imbriquées : la boucle extérieure gère les lignes et la boucle intérieure affiche les cinq étoiles de chaque ligne. Affiche un retour à la ligne après chaque rangée, y compris la dernière. Le rectangle doit être régulier, sans espace entre les étoiles.</p>
+      <p><strong>Fichier :</strong></p><p><code>defi-03.c</code></p>
+      <p><strong>Compilation :</strong></p><pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-03.c -o defi-03</code></pre>
+      <p><strong>Exécution :</strong></p><pre><code>./defi-03</code></pre>
+      <h3>Sortie attendue</h3><pre><code>*****
+*****
+*****</code></pre>
+    </section>
+    <section class="exercise-card" id="defi-04">
+      <h2>Défi 04 — Dessiner un carré plein</h2>
+      <p>Affiche un carré plein de 4 étoiles de côté. Utilise deux boucles for imbriquées et une variable pour parcourir les lignes ainsi qu’une autre pour parcourir les colonnes. Chaque ligne doit contenir exactement quatre * sans espace, puis un retour à la ligne. Le carré comporte donc quatre lignes identiques.</p>
+      <p><strong>Fichier :</strong></p><p><code>defi-04.c</code></p>
+      <p><strong>Compilation :</strong></p><pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-04.c -o defi-04</code></pre>
+      <p><strong>Exécution :</strong></p><pre><code>./defi-04</code></pre>
+      <h3>Sortie attendue</h3><pre><code>****
+****
+****
+****</code></pre>
+    </section>
+    <section class="exercise-card" id="defi-05">
+      <h2>Défi 05 — Dessiner un triangle croissant</h2>
+      <p>Dessine un triangle rectangle aligné à gauche, de hauteur 4. La première ligne contient une étoile, la deuxième en contient deux, puis le nombre augmente d’une étoile à chaque ligne jusqu’à quatre. Utilise des boucles imbriquées : le nombre d’étoiles de la ligne dépend de son numéro. N’ajoute aucun espace entre les étoiles.</p>
+      <p><strong>Fichier :</strong></p><p><code>defi-05.c</code></p>
+      <p><strong>Compilation :</strong></p><pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-05.c -o defi-05</code></pre>
+      <p><strong>Exécution :</strong></p><pre><code>./defi-05</code></pre>
+      <h3>Sortie attendue</h3><pre><code>*
+**
+***
+****</code></pre>
+    </section>
+    <section class="exercise-card" id="defi-06">
+      <h2>Défi 06 — Dessiner un triangle décroissant</h2>
+      <p>Dessine un triangle rectangle aligné à gauche, de hauteur 4, en commençant par la ligne la plus longue. La première ligne affiche quatre étoiles, puis chaque ligne suivante en affiche une de moins, jusqu’à une étoile. Utilise deux boucles imbriquées pour construire les rangées et affiche un retour à la ligne à la fin de chacune.</p>
+      <p><strong>Fichier :</strong></p><p><code>defi-06.c</code></p>
+      <p><strong>Compilation :</strong></p><pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-06.c -o defi-06</code></pre>
+      <p><strong>Exécution :</strong></p><pre><code>./defi-06</code></pre>
+      <h3>Sortie attendue</h3><pre><code>****
+***
+**
+*</code></pre>
+    </section>
+    <section class="exercise-card" id="defi-07">
+      <h2>Défi 07 — Dessiner un triangle aligné à droite</h2>
+      <p>Dessine un triangle rectangle de hauteur 4 dont le bord droit reste aligné. Chaque ligne contient au total quatre positions : les positions vides sont des espaces et les positions dessinées sont des étoiles. La première rangée contient trois espaces puis une étoile; la dernière contient quatre étoiles. Utilise des boucles imbriquées et une condition pour choisir entre espace et étoile.</p>
+      <p><strong>Fichier :</strong></p><p><code>defi-07.c</code></p>
+      <p><strong>Compilation :</strong></p><pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-07.c -o defi-07</code></pre>
+      <p><strong>Exécution :</strong></p><pre><code>./defi-07</code></pre>
+      <h3>Sortie attendue</h3><pre><code>   *
+  **
+ ***
+****</code></pre>
+    </section>
+    <section class="exercise-card" id="defi-08">
+      <h2>Défi 08 — Dessiner une pyramide</h2>
+      <p>Construis une pyramide centrée de hauteur 4. Pour chaque ligne, affiche d’abord les espaces nécessaires au centrage, puis un nombre impair d’étoiles : 1, 3, 5 et enfin 7. Utilise des boucles imbriquées et des expressions fondées sur le numéro de ligne. Les espaces de début sont importants pour obtenir la forme indiquée.</p>
+      <p><strong>Fichier :</strong></p><p><code>defi-08.c</code></p>
+      <p><strong>Compilation :</strong></p><pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-08.c -o defi-08</code></pre>
+      <p><strong>Exécution :</strong></p><pre><code>./defi-08</code></pre>
+      <h3>Sortie attendue</h3><pre><code>   *
+  ***
+ *****
+*******</code></pre>
+    </section>
+    <section class="exercise-card" id="defi-09">
+      <h2>Défi 09 — Dessiner un rectangle creux</h2>
+      <p>Dessine le contour d’un rectangle de 6 colonnes et 4 lignes. Affiche une étoile sur le bord supérieur, le bord inférieur, le bord gauche et le bord droit; affiche un espace à l’intérieur. Utilise deux boucles imbriquées et une condition qui reconnaît les cellules du bord. Le résultat doit avoir six caractères par ligne et quatre lignes.</p>
+      <p><strong>Fichier :</strong></p><p><code>defi-09.c</code></p>
+      <p><strong>Compilation :</strong></p><pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-09.c -o defi-09</code></pre>
+      <p><strong>Exécution :</strong></p><pre><code>./defi-09</code></pre>
+      <h3>Sortie attendue</h3><pre><code>******
+*    *
+*    *
+******</code></pre>
+    </section>
+    <section class="exercise-card" id="defi-10">
+      <h2>Défi 10 — Dessiner un damier</h2>
+      <p>Dessine un damier de 4 lignes sur 4 colonnes avec les caractères X et O. La case en haut à gauche doit être X, puis les caractères alternent horizontalement et verticalement. Utilise deux boucles imbriquées et une condition basée sur la parité de la somme des indices de ligne et de colonne. N’insère pas d’espace entre les cases.</p>
+      <p><strong>Fichier :</strong></p><p><code>defi-10.c</code></p>
+      <p><strong>Compilation :</strong></p><pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-10.c -o defi-10</code></pre>
+      <p><strong>Exécution :</strong></p><pre><code>./defi-10</code></pre>
+      <h3>Sortie attendue</h3><pre><code>XOXO
+OXOX
+XOXO
+OXOX</code></pre>
+    </section>
+    <section class="exercise-card" id="defi-11">
+      <h2>Défi 11 — Dessiner un rectangle avec des constantes</h2>
+      <p>Déclare deux constantes entières avec #define : la largeur doit valoir 7 et la hauteur 2. À l’aide de boucles imbriquées, affiche un rectangle plein composé de ces dimensions. Le programme doit s’appuyer sur les constantes pour contrôler les boucles, sans répéter les nombres 7 et 2 dans leurs limites. Une ligne contient sept étoiles.</p>
+      <p><strong>Fichier :</strong></p><p><code>defi-11.c</code></p>
+      <p><strong>Compilation :</strong></p><pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-11.c -o defi-11</code></pre>
+      <p><strong>Exécution :</strong></p><pre><code>./defi-11</code></pre>
+      <h3>Sortie attendue</h3><pre><code>*******
+*******</code></pre>
+    </section>
+    <section class="exercise-card" id="defi-12">
+      <h2>Défi 12 — Afficher l’alphabet en minuscules</h2>
+      <p>Utilise une variable de type char et une boucle for pour afficher toutes les lettres minuscules de a à z, dans l’ordre alphabétique. Affiche une lettre par ligne, sans numéro ni ponctuation. La boucle doit parcourir les caractères et s’arrêter après z.</p>
+      <p><strong>Fichier :</strong></p><p><code>defi-12.c</code></p>
+      <p><strong>Compilation :</strong></p><pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-12.c -o defi-12</code></pre>
+      <p><strong>Exécution :</strong></p><pre><code>./defi-12</code></pre>
+      <h3>Sortie attendue</h3><pre><code>a
+b
+c
+d
+e
+f
+g
+h
+i
+j
+k
+l
+m
+n
+o
+p
+q
+r
+s
+t
+u
+v
+w
+x
+y
+z</code></pre>
+    </section>
+    <section class="exercise-card" id="defi-13">
+      <h2>Défi 13 — Afficher l’alphabet en majuscules</h2>
+      <p>Reprends le parcours des caractères, cette fois avec les lettres majuscules. Affiche A, puis B, et ainsi de suite jusqu’à Z, avec une seule lettre par ligne. Déclare une variable de type char et construis la répétition avec une boucle for.</p>
+      <p><strong>Fichier :</strong></p><p><code>defi-13.c</code></p>
+      <p><strong>Compilation :</strong></p><pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-13.c -o defi-13</code></pre>
+      <p><strong>Exécution :</strong></p><pre><code>./defi-13</code></pre>
+      <h3>Sortie attendue</h3><pre><code>A
+B
+C
+D
+E
+F
+G
+H
+I
+J
+K
+L
+M
+N
+O
+P
+Q
+R
+S
+T
+U
+V
+W
+X
+Y
+Z</code></pre>
+    </section>
+    <section class="exercise-card" id="defi-14">
+      <h2>Défi 14 — Lire l’alphabet à l’envers</h2>
+      <p>Affiche les lettres minuscules dans l’ordre inverse, de z jusqu’à a. Initialise une variable char à z, puis décrémente-la à chaque tour. Utilise une boucle qui s’arrête après avoir affiché a; chaque lettre apparaît sur sa propre ligne.</p>
+      <p><strong>Fichier :</strong></p><p><code>defi-14.c</code></p>
+      <p><strong>Compilation :</strong></p><pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-14.c -o defi-14</code></pre>
+      <p><strong>Exécution :</strong></p><pre><code>./defi-14</code></pre>
+      <h3>Sortie attendue</h3><pre><code>z
+y
+x
+w
+v
+u
+t
+s
+r
+q
+p
+o
+n
+m
+l
+k
+j
+i
+h
+g
+f
+e
+d
+c
+b
+a</code></pre>
+    </section>
+    <section class="exercise-card" id="defi-15">
+      <h2>Défi 15 — Éviter les cases piégées</h2>
+      <p>Parcours les entiers de 0 à 10 inclus avec une boucle. Affiche chaque nombre suivi d’un espace, sauf 3 et 7 : quand l’un de ces nombres est rencontré, utilise continue pour passer au tour suivant. Termine l’affichage par un retour à la ligne.</p>
+      <p><strong>Fichier :</strong></p><p><code>defi-15.c</code></p>
+      <p><strong>Compilation :</strong></p><pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-15.c -o defi-15</code></pre>
+      <p><strong>Exécution :</strong></p><pre><code>./defi-15</code></pre>
+      <h3>Sortie attendue</h3><pre><code>0 1 2 4 5 6 8 9 10</code></pre>
+    </section>
+    <section class="exercise-card" id="defi-16">
+      <h2>Défi 16 — Lancer le compte à rebours</h2>
+      <p>Réalise un petit compte à rebours de fusée avec une boucle while. Affiche les nombres de 5 à 1, un par ligne, puis affiche exactement « Décollage ! » sur la ligne suivante. La boucle doit décrémenter le compteur à chaque tour et s’arrêter après 1.</p>
+      <p><strong>Fichier :</strong></p><p><code>defi-16.c</code></p>
+      <p><strong>Compilation :</strong></p><pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-16.c -o defi-16</code></pre>
+      <p><strong>Exécution :</strong></p><pre><code>./defi-16</code></pre>
+      <h3>Sortie attendue</h3><pre><code>5
+4
+3
+2
+1
+Decollage !</code></pre>
+    </section>
+    <section class="exercise-card" id="defi-17">
+      <h2>Défi 17 — Construire un triangle de chiffres</h2>
+      <p>Dessine un triangle de hauteur 5 composé de chiffres. Sur la première ligne, affiche le chiffre 1 une fois; sur la deuxième, le chiffre 2 deux fois; continue ainsi jusqu’à afficher cinq fois le chiffre 5 sur la dernière ligne. Utilise deux boucles for imbriquées et printf avec le format %d.</p>
+      <p><strong>Fichier :</strong></p><p><code>defi-17.c</code></p>
+      <p><strong>Compilation :</strong></p><pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-17.c -o defi-17</code></pre>
+      <p><strong>Exécution :</strong></p><pre><code>./defi-17</code></pre>
+      <h3>Sortie attendue</h3><pre><code>1
+22
+333
+4444
+55555</code></pre>
+    </section>
+    <section class="exercise-card" id="defi-18">
+      <h2>Défi 18 — Créer une mini-table de multiplication</h2>
+      <p>Affiche les tables de multiplication de 1 à 4, avec les multiplicateurs de 1 à 4. Utilise deux boucles imbriquées : la boucle extérieure choisit le nombre de la table et la boucle intérieure parcourt ses multiplicateurs. Chaque ligne suit le format « a x b = résultat », par exemple « 2 x 3 = 6 ». Affiche les lignes dans l’ordre, sans ligne vide entre les tables.</p>
+      <p><strong>Fichier :</strong></p><p><code>defi-18.c</code></p>
+      <p><strong>Compilation :</strong></p><pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-18.c -o defi-18</code></pre>
+      <p><strong>Exécution :</strong></p><pre><code>./defi-18</code></pre>
+      <h3>Sortie attendue</h3><pre><code>1 x 1 = 1
+1 x 2 = 2
+1 x 3 = 3
+1 x 4 = 4
+2 x 1 = 2
+2 x 2 = 4
+2 x 3 = 6
+2 x 4 = 8
+3 x 1 = 3
+3 x 2 = 6
+3 x 3 = 9
+3 x 4 = 12
+4 x 1 = 4
+4 x 2 = 8
+4 x 3 = 12
+4 x 4 = 16</code></pre>
+    </section>
+    <section class="exercise-card" id="defi-19">
+      <h2>Défi 19 — Colorier un damier de six cases</h2>
+      <p>Dessine une grille de 6 lignes et 6 colonnes en alternant les caractères # et ., comme un damier. La case en haut à gauche doit contenir #. Utilise une boucle pour les lignes, une autre pour les colonnes et une condition pour choisir le symbole selon les indices. Chaque rangée doit contenir six caractères, puis un retour à la ligne.</p>
+      <p><strong>Fichier :</strong></p><p><code>defi-19.c</code></p>
+      <p><strong>Compilation :</strong></p><pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-19.c -o defi-19</code></pre>
+      <p><strong>Exécution :</strong></p><pre><code>./defi-19</code></pre>
+      <h3>Sortie attendue</h3><pre><code>#.#.#.
+.#.#.#
+#.#.#.
+.#.#.#
+#.#.#.
+.#.#.#</code></pre>
+    </section>
+    <section class="exercise-card" id="defi-20">
+      <h2>Défi 20 — Dessiner un carré creux</h2>
+      <p>Dessine un carré creux de 5 caractères de côté. Les quatre côtés sont composés de *, tandis que l’intérieur est constitué d’espaces. Utilise deux boucles imbriquées et une condition qui teste si la position se trouve sur la première ou la dernière ligne, ou sur la première ou la dernière colonne. Affiche cinq lignes de cinq caractères.</p>
+      <p><strong>Fichier :</strong></p><p><code>defi-20.c</code></p>
+      <p><strong>Compilation :</strong></p><pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-20.c -o defi-20</code></pre>
+      <p><strong>Exécution :</strong></p><pre><code>./defi-20</code></pre>
+      <h3>Sortie attendue</h3><pre><code>*****
+*   *
+*   *
+*   *
+*****</code></pre>
+    </section>
+    <section class="exercise-card" id="defi-21">
+      <h2>Défi 21 — Dessiner un triangle renversé aligné à droite</h2>
+      <p>Affiche un triangle rectangle de hauteur 5 dont le bord droit est aligné. La première ligne contient quatre espaces puis une étoile; chaque ligne suivante commence par un espace de moins et contient une étoile de plus. La dernière ligne comporte cinq étoiles. Utilise des boucles imbriquées et une condition pour imprimer les espaces ou les étoiles.</p>
+      <p><strong>Fichier :</strong></p><p><code>defi-21.c</code></p>
+      <p><strong>Compilation :</strong></p><pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-21.c -o defi-21</code></pre>
+      <p><strong>Exécution :</strong></p><pre><code>./defi-21</code></pre>
+      <h3>Sortie attendue</h3><pre><code>    *
+   **
+  ***
+ ****
+*****</code></pre>
+    </section>
+    <section class="exercise-card" id="defi-22">
+      <h2>Défi 22 — Faire pousser un sapin</h2>
+      <p>Dessine un petit sapin composé de trois étages de feuillage et d’un tronc. Les étages ont respectivement 1, 3 et 5 étoiles, centrées dans une largeur de cinq caractères; le tronc est une étoile centrée, affichée sur une dernière ligne. Utilise des boucles imbriquées et des conditions pour placer les espaces et les étoiles.</p>
+      <p><strong>Fichier :</strong></p><p><code>defi-22.c</code></p>
+      <p><strong>Compilation :</strong></p><pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-22.c -o defi-22</code></pre>
+      <p><strong>Exécution :</strong></p><pre><code>./defi-22</code></pre>
+      <h3>Sortie attendue</h3><pre><code>  *  
+ *** 
+*****
+  *  </code></pre>
+    </section>
+    <section class="exercise-card" id="defi-23">
+      <h2>Défi 23 — Dessiner une échelle en alternant les symboles</h2>
+      <p>Construis une échelle de quatre marches. La ligne numéro 1 contient un #, la ligne 2 contient ##, puis trois et quatre #. Pour varier le motif, remplace le dernier caractère de chaque ligne par + lorsque le numéro de ligne est pair. Utilise une boucle extérieure pour les lignes, une boucle intérieure pour les caractères et une condition pour le dernier symbole.</p>
+      <p><strong>Fichier :</strong></p><p><code>defi-23.c</code></p>
+      <p><strong>Compilation :</strong></p><pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-23.c -o defi-23</code></pre>
+      <p><strong>Exécution :</strong></p><pre><code>./defi-23</code></pre>
+      <h3>Sortie attendue</h3><pre><code>#
+#+
+###
+###+</code></pre>
+    </section>
+    <section class="exercise-card" id="defi-24">
+      <h2>Défi 24 — Jouer à FizzBuzz</h2>
+      <p>Parcours les nombres de 1 à 15 inclus. Affiche Fizz si le nombre est divisible par 3, Buzz s’il est divisible par 5, et FizzBuzz s’il est divisible à la fois par 3 et par 5. Pour les autres nombres, affiche le nombre lui-même. Mets le cas FizzBuzz en premier afin que la condition ne soit pas masquée par les tests séparés. Affiche un résultat par ligne.</p>
+      <p><strong>Fichier :</strong></p><p><code>defi-24.c</code></p>
+      <p><strong>Compilation :</strong></p><pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-24.c -o defi-24</code></pre>
+      <p><strong>Exécution :</strong></p><pre><code>./defi-24</code></pre>
+      <h3>Sortie attendue</h3><pre><code>1
+2
+Fizz
+4
+Buzz
+Fizz
+7
+8
+Fizz
+Buzz
+11
+Fizz
+13
+14
+FizzBuzz</code></pre>
+    </section>
+    <section class="exercise-card" id="defi-25">
+      <h2>Défi 25 — Ramasser les étoiles sans tomber sur les pièges</h2>
+      <p>Parcours les nombres de 1 à 12. Ignore les multiples de 3 avec continue. Si tu rencontres le nombre 11, arrête la boucle avec break avant de l’afficher. Affiche les autres nombres suivis d’un espace, puis un retour à la ligne. Cet exercice combine une condition, continue et break dans une seule boucle.</p>
+      <p><strong>Fichier :</strong></p><p><code>defi-25.c</code></p>
+      <p><strong>Compilation :</strong></p><pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-25.c -o defi-25</code></pre>
+      <p><strong>Exécution :</strong></p><pre><code>./defi-25</code></pre>
+      <h3>Sortie attendue</h3><pre><code>1 2 4 5 7 8 10</code></pre>
+    </section>
+    <section class="exercise-card" id="defi-26">
+      <h2>Défi 26 — Faire clignoter un signal avec do while</h2>
+      <p>Simule un signal qui clignote trois fois. Utilise une boucle do while pour afficher le mot « Bip ! » une fois par tour, suivi d’un retour à la ligne. Initialise un compteur avant la boucle et incrémente-le après chaque affichage. La condition doit faire répéter exactement trois fois le message.</p>
+      <p><strong>Fichier :</strong></p><p><code>defi-26.c</code></p>
+      <p><strong>Compilation :</strong></p><pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-26.c -o defi-26</code></pre>
+      <p><strong>Exécution :</strong></p><pre><code>./defi-26</code></pre>
+      <h3>Sortie attendue</h3><pre><code>Bip !
+Bip !
+Bip !</code></pre>
+    </section>
+    <section class="exercise-card" id="defi-27">
+      <h2>Défi 27 — Dessiner une fusée</h2>
+      <p>Dessine une fusée simple avec des boucles et des conditions. Sa pointe est un triangle centré de hauteur 3, son corps est un rectangle creux de 5 colonnes sur 4 lignes, et sa base est un triangle inversé centré de hauteur 3. Utilise des boucles imbriquées pour les trois parties; pour le rectangle, les étoiles ne doivent apparaître que sur le contour. Chaque partie doit être séparée par une nouvelle ligne si nécessaire, sans ligne vide.</p>
+      <p><strong>Fichier :</strong></p><p><code>defi-27.c</code></p>
+      <p><strong>Compilation :</strong></p><pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-27.c -o defi-27</code></pre>
+      <p><strong>Exécution :</strong></p><pre><code>./defi-27</code></pre>
+      <h3>Sortie attendue</h3><pre><code>  *
+ ***
+*****
+*****
+*   *
+*   *
+*****
+*****
+ ***
+  *</code></pre>
+    </section>
+  </main>
+</body>
+</html>
