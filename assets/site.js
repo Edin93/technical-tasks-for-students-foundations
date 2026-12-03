@@ -23,12 +23,14 @@
     ["index.html", "Accueil", "home"],
     ["cours.html", "Cours", "courses"],
     ["defis.html", "Défis", "challenges"],
-    ["cheat-sheets.html", "Mémos", "sheets"]
+    ["cheat-sheets.html", "Mémos", "sheets"],
+    ["support-pedagogique.html", "Support pédagogique", "support"]
   ];
   var path = location.pathname.toLowerCase();
   var hash = location.hash;
   var current = path.indexOf("cours.html") !== -1 ? "courses" :
     path.indexOf("cheat-sheets.html") !== -1 ? "sheets" :
+    path.indexOf("support-pedagogique.html") !== -1 ? "support" :
     path.indexOf("defis") !== -1 || path.indexOf("c-defis-") !== -1 || hash === "#defis" ? "challenges" :
     "home";
 

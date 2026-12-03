@@ -78,6 +78,7 @@
 
   function renderCard() {
     var item = currentItem();
+    var teaching = (window.COURSE_TEACHING || {})[item.lesson] || {};
     var total = currentSet().cards.length;
     var html = "";
     html += "<div class='flashcard" + (flipped ? " is-flipped" : "") + "'>";
@@ -94,10 +95,18 @@
     html += "<div class='more-info'><button class='more-info-button' type='button' aria-expanded='" + String(moreOpen) + "'>Plus d’infos " + (moreOpen ? "−" : "+") + "</button>";
     html += "<div class='more-info-panel" + (moreOpen ? " is-open" : "") + "'>";
     html += "<h3>" + esc(item.q) + "</h3><p>" + esc(item.detail) + "</p>";
+    if (teaching.definition) html += "<div class='card-definition'><strong>Notion liée</strong><p>" + esc(teaching.definition) + "</p><p class='card-model'>" + esc(teaching.model) + "</p></div>";
     if (item.code) html += "<pre><code>" + esc(codeText(item.code)) + "</code></pre>";
+    if (teaching.syntax) {
+      html += "<details class='card-syntax'><summary>Lire la syntaxe et ses repères</summary><pre><code>" + esc(codeText(teaching.syntax.code)) + "</code></pre><ul>";
+      html += teaching.syntax.notes.map(function (note) { return "<li>" + esc(note) + "</li>"; }).join("") + "</ul></details>";
+    }
+    if (teaching.questions && window.CLabLearning) html += window.CLabLearning.checkHtml(teaching.questions[0], item.lesson + "-memo");
+    html += "<section class='card-visual-section'><h4>Visualiser la notion</h4><div class='interactive-lab' data-lesson='" + esc(item.lesson) + "' data-compact='true'></div></section>";
     html += "<a class='button button-primary' href='cours.html?module=" + encodeURIComponent(item.lesson) + "'>Ouvrir le cours complet →</a>";
     html += "</div></div>";
     cardRoot.innerHTML = html;
+    if (window.CLabLearning) window.CLabLearning.mount(cardRoot);
     setFlipped(flipped);
 
     var flashcard = cardRoot.querySelector(".flashcard");

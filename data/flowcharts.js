@@ -1,354 +1,365 @@
 window.COURSE_FLOWCHARTS = {
-  "gcc": {
-    walkthrough: "GCC enchaîne plusieurs transformations. Une erreur de syntaxe apparaît avant la création de l’exécutable; une erreur d’édition de liens indique plutôt qu’une fonction ou bibliothèque attendue n’a pas été trouvée. Une compilation réussie produit un fichier que l’on doit ensuite lancer séparément.",
-    diagram: `flowchart TD
-      start([Fichier source C]) --> prep[Développer les inclusions]
-      prep --> compile[Compiler le code C]
-      compile --> asm[Assembler le code objet]
-      asm --> link[Relier les fichiers et bibliothèques]
-      link --> ok{Construction réussie ?}
-      ok -- Non --> error[/Lire le message et corriger le code/]
-      error --> compile
-      ok -- Oui --> exe([Exécutable créé])
-      exe --> run[/Lancer le programme/]
-      run --> stop([Fin])`
-  },
-  "langage-c": {
-    walkthrough: "Le code source est d’abord vérifié et transformé par le compilateur. Seul un programme construit sans erreur peut être lancé; il démarre alors à main. Ce schéma aide à séparer ce qui se passe avant l’exécution de ce qui se passe pendant l’exécution.",
-    diagram: `flowchart TD
-      start([Écrire le code C]) --> syntax[Décrire les données et les instructions]
-      syntax --> compile[Compiler pour la plateforme]
-      compile --> valid{Le code compile ?}
-      valid -- Non --> fix[/Lire les diagnostics puis corriger/]
-      fix --> compile
-      valid -- Oui --> exe([Exécutable produit])
-      exe --> main[Exécution à partir de main]
-      main --> result[/Afficher ou enregistrer un résultat/]
-      result --> stop([Fin])`
-  },
-  "variables": {
-    walkthrough: "Une variable garde un état qui peut évoluer. Le programme lit d’abord les valeurs initiales, calcule une nouvelle valeur, puis l’affectation remplace l’ancien contenu. Dans l’exemple du partage, le calcul et la mise à jour sont deux opérations distinctes.",
-    diagram: `flowchart TD
-      start([Début]) --> init[Initialiser les variables]
-      init --> read[/Lire les valeurs nommées/]
-      read --> calc[Calculer la part à distribuer]
-      calc --> assign[Mettre à jour la quantité restante]
-      assign --> output[/Afficher les deux résultats/]
-      output --> stop([Fin])`
-  },
-  "constantes": {
-    walkthrough: "La décision porte sur le rôle de la valeur. Si elle doit être protégée dans le programme, on choisit un objet qualifié const; si le nom sert à une substitution connue avant la compilation, une macro peut convenir. Ce sont deux mécanismes différents, même si les deux donnent un nom à une valeur.",
-    diagram: `flowchart TD
-      start([Besoin de nommer une valeur]) --> choice{À quel moment et comment l’utiliser ?}
-      choice -- Valeur typée protégée --> object[Initialiser un objet const]
-      choice -- Substitution de compilation --> macro[Définir une macro sans point-virgule]
-      object --> use[Lire la valeur sans la réaffecter]
-      macro --> expand[Le préprocesseur remplace le nom]
-      use --> stop([Suite du programme])
-      expand --> stop`
-  },
-  "types-tableaux": {
-    walkthrough: "On choisit d’abord le type qui décrit une valeur seule, puis une collection si plusieurs valeurs de même nature sont nécessaires. Dans un tableau, les indices commencent à zéro. Un tableau à deux dimensions ajoute un indice de rangée et un indice de colonne; chaque accès doit rester sous la taille déclarée.",
-    diagram: `flowchart TD
-      start([Décrire une donnée]) --> one{Une seule valeur ?}
-      one -- Oui --> scalar{Entier ou caractère ?}
-      scalar -- Entier --> integer[Choisir int]
-      scalar -- Caractère --> character[Choisir char]
-      one -- Non --> collection{Collection de même type ?}
-      collection -- Oui --> dimension{Combien d’axes ?}
-      dimension -- Un --> array1[Déclarer un tableau 1D]
-      dimension -- Deux --> array2[Déclarer rangées et colonnes]
-      array1 --> index[Utiliser un indice de 0 à taille moins 1]
-      array2 --> bounds[Vérifier les deux indices]
-      integer --> stop([Accéder à la valeur])
-      character --> stop
-      index --> stop
-      bounds --> stop`
-  },
-  "boucles": {
-    walkthrough: "for, while et do while répètent un bloc, mais n’organisent pas le test au même endroit. for rassemble initialisation, condition et mise à jour dans son en-tête; while teste avant chaque tour; do while exécute d’abord le corps, donc celui-ci arrive au moins une fois. Dans les deux boucles pré-testées, une condition fausse dès le départ signifie zéro tour.",
-    diagram: `flowchart TD
-      start([Choisir une répétition]) --> once{Le corps doit-il tourner au moins une fois ?}
-      once -- Oui, do while --> doBody[Exécuter le corps]
-      doBody --> doTest{Condition do while vraie ?}
-      doTest -- Oui --> doBody
-      doTest -- Non --> stop([Continuer après la boucle])
-      once -- Non --> known{Le nombre de tours est-il connu ?}
-      known -- Oui, for --> init[Initialiser le compteur]
-      init --> forTest{Condition for vraie ?}
-      forTest -- Oui --> forBody[Exécuter le corps]
-      forBody --> increment[Mettre à jour le compteur]
-      increment --> forTest
-      forTest -- Non --> stop
-      known -- Non, while --> whileTest{Condition while vraie ?}
-      whileTest -- Oui --> whileBody[Exécuter le corps]
-      whileBody --> update[Mettre à jour l’état]
-      update --> whileTest
-      whileTest -- Non --> stop`
-  },
-  "conditions": {
-    walkthrough: "Une chaîne if / else if / else choisit au plus une branche : dès qu’un test réussit, les tests suivants sont ignorés. Avec plusieurs if indépendants, chacun est évalué et plusieurs blocs peuvent donc s’exécuter pendant le même passage.",
-    diagram: `flowchart TD
-      start([Évaluer l’état du rover]) --> battery{Batterie inférieure à 20 ?}
-      battery -- Oui --> recharge[/Afficher le rappel de recharge/]
-      battery -- Non --> weather{Est-ce qu’il pleut ?}
-      recharge --> weather
-      weather -- Oui --> umbrella[/Déployer le parapluie/]
-      weather -- Non --> folded[/Garder le parapluie plié/]
-      umbrella --> stop([Fin])
-      folded --> stop`
-  },
-  "switch": {
-    walkthrough: "switch évalue son expression une fois, puis commence au case correspondant. Chaque case est une étiquette à l’intérieur du même bloc; sans break, l’exécution peut continuer dans le case suivant. Le chemin default reçoit toute valeur qui n’a pas de case correspondant.",
-    diagram: `flowchart TD
-      start([Recevoir le choix du menu]) --> eval[Évaluer l’expression une fois]
-      eval --> match{Quel case correspond ?}
-      match -- case 1 --> one[/Afficher la carte/]
-      match -- case 2 --> two[/Afficher la boussole/]
-      match -- Aucun --> fallback[/Afficher une aide par défaut/]
-      one --> break1{Le case 1 contient break ?}
-      break1 -- Oui --> stop([Continuer après le switch])
-      break1 -- Non, fall-through --> two
-      two --> leave[break quitte le switch]
-      fallback --> leave
-      leave --> stop`
-  },
-  "ruptures": {
-    walkthrough: "Dans la boucle, continue ignore le traitement restant pour la mesure courante, puis reprend au prochain tour. break quitte immédiatement la boucle englobante. Dans un switch placé dans une boucle, break ne quitte que le switch : le programme reprend après le switch et la boucle continue. Le schéma distingue ces deux cibles.",
-    diagram: `flowchart TD
-      start([Début du tour de boucle]) --> missing{Mesure égale à la sentinelle ?}
-      missing -- Oui --> next[continue saute au prochain tour]
-      missing -- Non --> menu[Évaluer le code dans switch]
-      menu -- Code information --> info[/Afficher le détail/]
-      info --> leaveSwitch[break quitte seulement le switch]
-      leaveSwitch --> afterSwitch[Reprendre après le switch dans la boucle]
-      afterSwitch --> next
-      menu -- Code normal --> process[Traiter la mesure]
-      process --> danger{Mesure au dessus du seuil ?}
-      danger -- Non --> next
-      danger -- Oui --> alert[/Afficher une alerte/]
-      alert --> leaveLoop[break quitte la boucle englobante]
-      next --> start
-      leaveLoop --> stop([Suite après la boucle])`
-  },
-  "fonctions": {
-    walkthrough: "Le prototype annonce à l’avance le contrat de la fonction : nom, paramètres et type de retour. À l’appel, les arguments sont évalués et transmis par valeur. La fonction réalise son travail, puis renvoie une valeur avec return ou termine sans résultat si son type est void.",
-    diagram: `flowchart TD
-      start([Programme appelant]) --> proto[Compiler avec le prototype visible]
-      proto --> call[/Appeler avec des arguments/]
-      call --> copy[Copier les arguments dans les paramètres]
-      copy --> body[Exécuter le corps de la fonction]
-      body --> result{La fonction renvoie une valeur ?}
-      result -- Oui --> return[return transmet le résultat]
-      result -- Non, fonction void --> done[Terminer sans résultat]
-      return --> resume[Reprendre après l’appel]
-      done --> resume
-      resume --> stop([Continuer le programme])`
-  },
-  "pointeurs": {
-    walkthrough: "L’adresse et la valeur sont distinctes : p contient l’adresse de score, tandis que *p désigne l’entier à cette adresse. Pour modifier une variable de l’appelant, une fonction reçoit son adresse dans un paramètre pointeur. Le programme doit vérifier que le pointeur n’est pas NULL et respecter le contrat qui garantit que l’objet pointé existe encore; C ne détecte pas automatiquement un pointeur pendant.",
-    diagram: `flowchart TD
-      start([Créer un entier score]) --> address[Obtenir son adresse avec &]
-      address --> pointer[Stocker cette adresse dans int pointeur]
-      pointer --> valid{Pointeur non NULL et objet encore vivant ?}
-      valid -- Non --> stop([Ne pas déréférencer])
-      valid -- Oui --> deref[Utiliser *pointeur pour atteindre score]
-      deref --> change[Lire ou modifier l’entier visé]
-      change --> stop2([Poursuivre le programme])`
-  },
-  "structures": {
-    walkthrough: "La définition de struct décrit une fiche, mais ne crée pas encore de fiche particulière. La déclaration d’une variable crée ensuite une instance avec ses propres champs. On utilise le point avec une variable et la flèche avec un pointeur vers une structure.",
-    diagram: `flowchart TD
-      start([Décrire une entité]) --> define[Définir struct avec des champs typés]
-      define --> alias{Créer un alias typedef ?}
-      alias -- Oui --> typedef[Nommer le type plus simplement]
-      alias -- Non --> declare[Déclarer une variable struct]
-      typedef --> declare
-      declare --> access{Quel type de référence ?}
-      access -- Variable --> dot[Accéder au champ avec le point]
-      access -- Pointeur --> arrow[Accéder au champ avec la flèche]
-      dot --> stop([Lire ou modifier le champ])
-      arrow --> stop`
-  },
-  "allocation": {
-    walkthrough: "Une allocation réussie renvoie une adresse; un échec renvoie NULL. Après realloc, l’ancienne adresse ne doit être remplacée qu’une fois la réussite confirmée dans un pointeur temporaire. Chaque zone obtenue doit être libérée exactement une fois après son dernier usage.",
-    diagram: `flowchart TD
-      start([Calculer le nombre d’octets]) --> allocate{malloc ou calloc réussit ?}
-      allocate -- Non --> fail[/Gérer l’échec NULL/]
-      allocate -- Oui --> init[Initialiser les éléments nécessaires]
-      init --> use[/Utiliser seulement les indices valides/]
-      use --> grow{Faut-il changer la taille ?}
-      grow -- Oui --> temp[Recevoir realloc dans un pointeur temporaire]
-      temp --> resized{Nouvelle allocation réussie ?}
-      resized -- Non --> keep[Garder l’ancienne adresse]
-      resized -- Oui --> adopt[Adopter la nouvelle adresse]
-      keep --> free[Libérer la zone une seule fois]
-      adopt --> free
-      grow -- Non --> free
-      fail --> stop([Fin avec traitement de l’échec])
-      free --> stop2([Ne plus utiliser la zone])`
-  },
-  "pointeurs-fonction": {
-    walkthrough: "Un pointeur de fonction contient l’adresse d’une fonction compatible avec sa signature; il peut ensuite être appelé comme une fonction. Un tableau de pointeurs ajoute un choix par indice. Il faut vérifier que l’indice est dans les limites avant d’appeler l’entrée correspondante.",
-    diagram: `flowchart TD
-      start([Choisir une opération]) --> kind{Combien de fonctions ?}
-      kind -- Une --> single[Vérifier la signature du pointeur]
-      single --> callone[/Appeler le pointeur avec les arguments/]
-      kind -- Plusieurs --> index[Choisir un indice du tableau]
-      index --> valid{Indice valide ?}
-      valid -- Non --> error[/Signaler un choix invalide/]
-      valid -- Oui --> calltable[/Appeler le pointeur du tableau/]
-      callone --> stop([Recevoir le résultat])
-      error --> stop2([Ne pas appeler])
-      calltable --> stop`
-  },
-  "variadiques": {
-    walkthrough: "L’ellipse ne dit pas combien d’arguments suivent ni quels sont leurs types. Le contrat de cette fonction utilise un compteur fixe. La boucle lit exactement ce nombre de valeurs avec va_arg, puis va_end termine toujours le parcours.",
-    diagram: `flowchart TD
-      start([Appeler avec un compteur]) --> setup[Initialiser va_list avec va_start]
-      setup --> test{Des valeurs restent à lire ?}
-      test -- Oui --> read[Lire un argument avec le type convenu]
-      read --> total[Ajouter la valeur et décrémenter le compteur]
-      total --> test
-      test -- Non --> close[Appeler va_end]
-      close --> output[/Renvoyer le total/]
-      output --> stop([Fin de la fonction])`
-  },
-  "arguments": {
-    walkthrough: "argc inclut argv[0], le nom du programme; les arguments fournis par la personne commencent à argv[1]. Avant de lire un indice, compare-le à argc. Les arguments restent du texte : une conversion numérique doit aussi vérifier que toute la chaîne représente un nombre valide.",
-    diagram: `flowchart TD
-      start([Lancer le programme]) --> receive[/Recevoir argc et argv/]
-      receive --> enough{argc contient-il l’argument requis ?}
-      enough -- Non --> usage[/Afficher le mode d’emploi/]
-      enough -- Oui --> read[Lire le texte dans argv]
-      read --> numeric{Le texte doit-il devenir un nombre ?}
-      numeric -- Non --> use[Utiliser le texte comme chaîne]
-      numeric -- Oui --> convert[Convertir avec strtol]
-      convert --> valid{Conversion complète et valide ?}
-      valid -- Non --> error[/Afficher une erreur d’argument/]
-      valid -- Oui --> use
-      usage --> stop([Fin])
-      error --> stop
-      use --> stop`
-  },
-  "valgrind": {
-    walkthrough: "Memcheck observe les accès qui se produisent pendant une exécution choisie. On suit d’abord le premier accès invalide, car une seule écriture hors limites peut produire plusieurs symptômes. Une exécution sans rapport d’erreur ne prouve pas que tous les chemins du programme sont sûrs.",
-    diagram: `flowchart TD
-      start([Compiler avec les informations -g]) --> run[/Exécuter des scénarios sous Valgrind/]
-      run --> report{Un rapport apparaît ?}
-      report -- Lecture ou écriture invalide --> bounds[Corriger l’indice ou la durée de vie]
-      report -- Valeur non initialisée --> init[Suivre la valeur jusqu’à son initialisation]
-      report -- Mémoire perdue --> leak[Relier allocation et libération]
-      bounds --> fix[Corriger puis recompiler]
-      init --> fix
-      leak --> fix
-      fix --> run
-      report -- Aucun rapport observé --> limit[Rejouer les autres chemins pertinents]
-      limit --> stop([Poursuivre l’analyse])`
-  },
-  "gdb": {
-    walkthrough: "Un point d’arrêt fige le programme avant la ligne suspecte. print observe l’état à cet instant; next avance sans entrer dans l’appel et step y entre. Quand l’état ne correspond pas à l’hypothèse, on remonte la pile avec backtrace pour retrouver le chemin d’appel.",
-    diagram: `flowchart TD
-      start([Reproduire le problème]) --> compile[Compiler avec -g et -O0]
-      compile --> breakpoint[Poser un point d’arrêt avant la zone suspecte]
-      breakpoint --> run[/Lancer le programme dans GDB/]
-      run --> inspect[Observer les variables avec print]
-      inspect --> cause{La cause est-elle comprise ?}
-      cause -- Non --> step[Avancer avec next ou entrer avec step]
-      step --> stack[Examiner backtrace si nécessaire]
-      stack --> inspect
-      cause -- Oui --> fix[Corriger le code]
-      fix --> rerun[/Rejouer le même scénario/]
-      rerun --> stop([Vérifier le résultat])`
-  },
-  "tableaux": {
-    walkthrough: "Les boucles suivent les dimensions de gauche à droite : couche, rangée, colonne. La boucle la plus intérieure fait varier la dernière dimension. Le test doit comparer chaque indice à sa propre taille; ainsi, un tableau tab[2][3][4] possède 2 × 3 × 4 cases et aucun indice valide n’atteint sa taille.",
-    diagram: `flowchart TD
-      start([Déterminer les dimensions]) --> dimension{Combien d’axes ?}
-      dimension -- Un --> one[Choisir un indice i]
-      dimension -- Deux --> two[Choisir rangée puis colonne]
-      dimension -- Trois --> three[Choisir couche puis rangée puis colonne]
-      one --> bound1{i inférieur à la longueur ?}
-      bound1 -- Oui --> access1[/Lire ou écrire tab i/]
-      bound1 -- Non --> end1([Fin du parcours])
-      two --> bound2[Vérifier rangée et colonne]
-      three --> bound3[Vérifier couche, rangée et colonne]
-      bound2 --> loops2[Avancer les deux boucles imbriquées]
-      bound3 --> loops3[Avancer les trois boucles imbriquées]
-      access1 --> end1
-      loops2 --> end1
-      loops3 --> end1`
-  },
-  "listes": {
-    walkthrough: "On commence à la tête puis on suit un maillon à la fois. Dans une liste simplement chaînée, NULL marque naturellement la fin; dans une liste circulaire, le parcours doit s’arrêter quand il revient au point de départ. Le pointeur vers le maillon suivant doit être sauvegardé avant de libérer un maillon.",
-    diagram: `flowchart TD
-      start([Commencer à la tête]) --> empty{Le pointeur courant est-il valide ?}
-      empty -- Non --> stop([Liste vide ou fin atteinte])
-      empty -- Oui --> visit[/Lire la valeur du maillon/]
-      visit --> save[Conserver le lien suivant]
-      save --> circular{La liste est-elle circulaire ?}
-      circular -- Non --> next[Avancer vers le lien suivant]
-      circular -- Oui --> origin{Retour au maillon de départ ?}
-      origin -- Oui --> stop
-      origin -- Non --> next
-      next --> empty`
-  },
-  "hash-tables": {
-    walkthrough: "La fonction de hachage transforme une clé en indice de compartiment. Plusieurs clés peuvent tomber dans le même compartiment : on compare donc la clé recherchée aux clés réellement stockées. Une correspondance exacte est nécessaire avant de renvoyer une valeur.",
-    diagram: `flowchart TD
-      start([Recevoir une clé]) --> hash[Calculer son indice de hachage]
-      hash --> bucket[Accéder au compartiment correspondant]
-      bucket --> candidate{Une entrée correspond exactement à la clé ?}
-      candidate -- Oui --> found[/Renvoyer la valeur associée/]
-      candidate -- Non, collision --> next[Examiner l’entrée suivante]
-      next --> candidate
-      candidate -- Aucune entrée restante --> insert[Insérer ou signaler une clé absente]
-      found --> stop([Fin])
-      insert --> stop`
-  },
-  "arbres": {
-    walkthrough: "Dans un arbre binaire de recherche, chaque comparaison décide si la recherche continue à gauche ou à droite. Elle s’arrête quand la valeur est trouvée ou quand le lien choisi vaut NULL. Cette logique suppose que les valeurs ont été rangées selon la même règle lors des insertions.",
-    diagram: `flowchart TD
-      start([Commencer à la racine]) --> empty{Le nœud courant existe ?}
-      empty -- Non --> missing[/Valeur absente/]
-      empty -- Oui --> compare{Valeur égale à la cible ?}
-      compare -- Oui --> found[/Valeur trouvée/]
-      compare -- Non, cible plus petite --> left[Suivre le lien gauche]
-      compare -- Non, cible plus grande --> right[Suivre le lien droit]
-      left --> empty
-      right --> empty
-      missing --> stop([Fin])
-      found --> stop`
-  },
-  "tri": {
-    walkthrough: "Le tri à bulles compare des voisins. Si deux valeurs sont dans le mauvais ordre, on les échange; sinon on les garde. Après un passage complet, la plus grande valeur examinée a rejoint la fin. On recommence en réduisant la zone à vérifier, jusqu’à ce qu’aucun échange ne soit nécessaire.",
-    diagram: `flowchart TD
-      start([Commencer le tri]) --> pass[Commencer un passage sur la zone active]
-      pass --> pair[Comparer deux cases voisines]
-      pair --> order{Sont-elles dans le bon ordre ?}
-      order -- Non --> swap[Échanger les deux valeurs]
-      order -- Oui --> advance[Passer à la paire suivante]
-      swap --> advance
-      advance --> more{D’autres paires restent ?}
-      more -- Oui --> pair
-      more -- Non --> changed{Un échange a eu lieu ?}
-      changed -- Oui --> shrink[Réduire la zone active]
-      shrink --> pass
-      changed -- Non --> stop([Tableau trié])`
-  },
-  "complexite": {
-    walkthrough: "On observe combien de fois le travail élémentaire se répète quand la taille n grandit. Une boucle simple parcourt généralement n éléments; deux boucles imbriquées peuvent visiter environ n × n couples. Une division répétée de la zone par deux croît plus lentement. Big O décrit cet ordre de croissance, pas le nombre exact de secondes sur une machine donnée.",
-    diagram: `flowchart TD
-      start([Décrire la taille d’entrée n]) --> count[Compter les opérations dominantes]
-      count --> pattern{Quelle répétition observe-t-on ?}
-      pattern -- Aucune, nombre fixe --> constant[Ordre constant O 1]
-      pattern -- Une visite complète --> linear[Ordre linéaire O n]
-      pattern -- Boucles imbriquées --> square[Ordre quadratique O n au carré]
-      pattern -- Réduction par deux --> log[Ordre logarithmique O log n]
-      constant --> compare[Comparer la croissance quand n augmente]
-      linear --> compare
-      square --> compare
-      log --> compare
-      compare --> stop([Estimer le coût dominant])`
-  }
+  "gcc": { intro:"Deux vues courtes séparent la fabrication du fichier et son lancement.", diagrams:[
+    {title:"1. Construire l’exécutable", caption:"GCC transforme un fichier source en exécutable. Une erreur pendant la construction empêche d’obtenir le programme.", diagram:`flowchart TD
+      A([jeu.c]) --> B[Prétraiter]
+      B --> C[Compiler et assembler]
+      C --> D{Construction réussie ?}
+      D -- Non --> E[Lire le diagnostic et corriger]
+      E --> C
+      D -- Oui --> F([Exécutable jeu])`},
+    {title:"2. Lancer le programme", caption:"Une compilation réussie crée un fichier; une commande distincte démarre ce fichier.", diagram:`flowchart TD
+      A([Exécutable présent]) --> B[Commande ./jeu]
+      B --> C[Le système lance main]
+      C --> D([Sortie du programme])`}
+  ]},
+  "langage-c": { intro:"Le C s’écrit, se vérifie puis se compile avant que le processeur exécute le programme.", diagrams:[
+    {title:"1. Du texte C au programme lancé", caption:"Le code source reste un fichier texte jusqu’à sa compilation.", diagram:`flowchart LR
+      A([Code source .c]) --> B[Compiler]
+      B --> C([Exécutable])
+      C --> D[Lancer]
+      D --> E([Instructions exécutées])`},
+    {title:"2. Vérifier une expression typée", caption:"Le compilateur vérifie les règles de syntaxe et les contraintes de types avant de produire le fichier exécutable.", diagram:`flowchart TD
+      A([Expression C]) --> B{Syntaxe et types acceptés ?}
+      B -- Non --> C[Diagnostic à corriger]
+      B -- Oui --> D[Code compilé]`}
+  ]},
+  "variables": { intro:"Les deux petits parcours montrent comment une valeur apparaît, est lue, puis remplacée.", diagrams:[
+    {title:"1. Créer et lire une variable", caption:"Une déclaration associe un type et un nom; une initialisation fournit la première valeur.", diagram:`flowchart TD
+      A([Début]) --> B[Déclarer un nom et un type]
+      B --> C[Initialiser la valeur]
+      C --> D[Lire ou calculer]
+      D --> E([Utiliser la valeur])`},
+    {title:"2. Mettre à jour une variable", caption:"Le membre droit est calculé d’abord; son résultat remplace ensuite la valeur à gauche du signe égal.", diagram:`flowchart TD
+      A([Ancienne valeur]) --> B[Calculer l’expression à droite]
+      B --> C[Assigner le résultat au nom]
+      C --> D([Nouvelle valeur])`}
+  ]},
+  "constantes": { intro:"Une valeur peut être nommée par un objet C constant ou par une macro du préprocesseur.", diagrams:[
+    {title:"1. Objet const", caption:"L’objet reçoit son type et sa valeur au moment de sa déclaration.", diagram:`flowchart TD
+      A([Choisir une valeur]) --> B[Déclarer const type nom]
+      B --> C[Lire l’objet dans les calculs]
+      C --> D{Tentative de modification ?}
+      D -- Oui --> E[Le compilateur la signale]
+      D -- Non --> F([Valeur conservée])`},
+    {title:"2. Macro #define", caption:"La macro est substituée par le préprocesseur avant la compilation; elle ne crée pas un objet typé.", diagram:`flowchart TD
+      A([Nom de macro]) --> B[Préprocesseur remplace le texte]
+      B --> C[Le compilateur lit le résultat]
+      C --> D([Programme construit])`}
+  ]},
+  "types-tableaux": { intro:"Chaque schéma traite un geste simple : choisir un type, indexer un tableau, ou reconnaître la fin d’une chaîne.", diagrams:[
+    {title:"1. Choisir un type simple", caption:"Le type indique au compilateur comment interpréter une valeur et quelles opérations lui sont adaptées.", diagram:`flowchart TD
+      A([Valeur à représenter]) --> B{Nombre entier ?}
+      B -- Oui --> C[int]
+      B -- Non --> D{Un caractère ?}
+      D -- Oui --> E[char]
+      D -- Non --> F[Choisir un autre type adapté]`},
+    {title:"2. Lire un tableau", caption:"Pour n cases, la première position vaut 0 et la dernière vaut n - 1.", diagram:`flowchart TD
+      A([Indice i = 0]) --> B{i < n ?}
+      B -- Oui --> C[Lire tableau[i]]
+      C --> D[i = i + 1]
+      D --> B
+      B -- Non --> E([Arrêter le parcours])`},
+    {title:"3. Parcourir une chaîne C", caption:"La boucle s’arrête quand elle rencontre le caractère nul; elle ne l’affiche pas comme une lettre.", diagram:`flowchart TD
+      A([Lire le caractère courant]) --> B{Caractère != '\\0' ?}
+      B -- Oui --> C[Afficher le caractère]
+      C --> D[Avancer l’indice]
+      D --> A
+      B -- Non --> E([Fin de la chaîne])`}
+  ]},
+  "boucles": { intro:"Chaque boucle a son propre petit organigramme. Compare le moment où le test se fait et où l’indice change.", diagrams:[
+    {title:"1. Boucle for", caption:"for rassemble initialisation, test et mise à jour dans l’en-tête.", diagram:`flowchart TD
+      A([Initialiser i]) --> B{i respecte la limite ?}
+      B -- Oui --> C[Exécuter le corps]
+      C --> D[Mettre i à jour]
+      D --> B
+      B -- Non --> E([Sortir de for])`},
+    {title:"2. Boucle while", caption:"while teste avant le corps; si le test est faux dès le départ, le corps ne s’exécute pas.", diagram:`flowchart TD
+      A([Préparer la condition]) --> B{Condition vraie ?}
+      B -- Oui --> C[Exécuter le corps]
+      C --> D[Mettre à jour l’état]
+      D --> B
+      B -- Non --> E([Sortir de while])`},
+    {title:"3. Boucle do while", caption:"do while exécute le corps une première fois, puis teste la condition.", diagram:`flowchart TD
+      A([Entrer dans do]) --> B[Exécuter le corps]
+      B --> C[Mettre à jour l’état]
+      C --> D{Condition vraie ?}
+      D -- Oui --> B
+      D -- Non --> E([Sortir de do while])`}
+  ]},
+  "conditions": { intro:"Ces vues isolent un test, une chaîne exclusive et plusieurs tests indépendants.", diagrams:[
+    {title:"1. Un if", caption:"Le corps de if est exécuté uniquement lorsque la condition est vraie.", diagram:`flowchart TD
+      A([Évaluer une condition]) --> B{Vraie ?}
+      B -- Oui --> C[Exécuter le bloc]
+      B -- Non --> D[Sauter le bloc]
+      C --> E([Suite])
+      D --> E`},
+    {title:"2. if / else if / else", caption:"Les tests sont examinés dans l’ordre; le premier vrai bloque la suite de la chaîne.", diagram:`flowchart TD
+      A([Tester condition 1]) --> B{Vraie ?}
+      B -- Oui --> C[Bloc 1]
+      B -- Non --> D{Condition 2 vraie ?}
+      D -- Oui --> E[Bloc 2]
+      D -- Non --> F[Bloc else]
+      C --> G([Suite])
+      E --> G
+      F --> G`},
+    {title:"3. Plusieurs if indépendants", caption:"Chaque if est évalué; plusieurs blocs peuvent donc s’exécuter pendant le même passage.", diagram:`flowchart TD
+      A([Début]) --> B{Test 1 vrai ?}
+      B -- Oui --> C[Action 1]
+      B -- Non --> D[Continuer]
+      C --> D
+      D --> E{Test 2 vrai ?}
+      E -- Oui --> F[Action 2]
+      E -- Non --> G([Suite])
+      F --> G`}
+  ]},
+  "switch": { intro:"Le switch choisit un case; le break évite de continuer vers le code suivant.", diagrams:[
+    {title:"1. Choisir le case", caption:"L’expression est évaluée une fois puis comparée aux étiquettes case.", diagram:`flowchart TD
+      A([Évaluer l’expression]) --> B{Case correspondant ?}
+      B -- Case 1 --> C[Exécuter case 1]
+      B -- Case 2 --> D[Exécuter case 2]
+      B -- Aucun --> E[Exécuter default si présent]`},
+    {title:"2. Sortir du switch", caption:"Après le bloc choisi, break saute à la première instruction après le switch.", diagram:`flowchart TD
+      A([Entrer dans un case]) --> B[Exécuter ses instructions]
+      B --> C{break ?}
+      C -- Oui --> D([Après le switch])
+      C -- Non --> E[Continuer au code du case suivant]`}
+  ]},
+  "ruptures": { intro:"Les trois organigrammes différencient les effets de break, continue et les boucles imbriquées.", diagrams:[
+    {title:"1. break dans une boucle", caption:"break quitte immédiatement la boucle la plus proche qui l’entoure.", diagram:`flowchart TD
+      A([Début du tour]) --> B{Condition d’arrêt ?}
+      B -- Oui --> C[break]
+      C --> D([Après la boucle])
+      B -- Non --> E[Terminer le corps]
+      E --> A`},
+    {title:"2. continue dans une boucle", caption:"continue saute le reste du corps et reprend au prochain test ou incrément.", diagram:`flowchart TD
+      A([Début du tour]) --> B{Tour à ignorer ?}
+      B -- Oui --> C[continue]
+      C --> D[Prochain test ou incrément]
+      B -- Non --> E[Finir le corps]
+      E --> D
+      D --> A`},
+    {title:"3. break dans des boucles imbriquées", caption:"Un break situé dans la boucle intérieure sort de cette boucle seulement.", diagram:`flowchart TD
+      A([Boucle extérieure]) --> B[Boucle intérieure]
+      B --> C{break intérieur ?}
+      C -- Oui --> D[Suite après la boucle intérieure]
+      C -- Non --> B
+      D --> E[Prochain tour extérieur]
+      E --> A`}
+  ]},
+  "fonctions": { intro:"Un schéma présente le contrat de fonction; l’autre suit un appel et son retour.", diagrams:[
+    {title:"1. Prototype et définition", caption:"Le prototype rend la signature visible avant que le compilateur vérifie l’appel.", diagram:`flowchart TD
+      A([Prototype]) --> B[Nom et types des paramètres]
+      B --> C[Type de retour]
+      C --> D[Définition avec le corps]
+      D --> E([Fonction disponible])`},
+    {title:"2. Appeler et retourner", caption:"Les arguments initialisent les paramètres; return renvoie une valeur à l’instruction appelante.", diagram:`flowchart TD
+      A([Appel avec arguments]) --> B[Initialiser les paramètres]
+      B --> C[Exécuter le corps]
+      C --> D{Valeur à renvoyer ?}
+      D -- Oui --> E[return valeur]
+      D -- Non --> F[return ou fin de void]
+      E --> G([Reprendre après l’appel])
+      F --> G`}
+  ]},
+  "pointeurs": { intro:"Le schéma garde visibles les deux choses à ne pas confondre : adresse et valeur ciblée.", diagrams:[
+    {title:"1. Suivre un pointeur", caption:"& obtient une adresse; * accède à l’objet situé à cette adresse.", diagram:`flowchart LR
+      A[score contient 4] -->|adresse de score| B[p contient A]
+      B -->|*p accède à| A`},
+    {title:"2. Deux niveaux de pointeurs", caption:"Chaque étoile ajoutée indique un niveau de relation supplémentaire.", diagram:`flowchart LR
+      A[pp : int **] -->|pointe vers| B[p : int *]
+      B -->|pointe vers| C[score : int]
+      C --> D[valeur 7]`},
+    {title:"3. Passage par valeur et par adresse", caption:"Un paramètre ordinaire reçoit une copie; un pointeur peut désigner l’objet de l’appelant.", diagram:`flowchart TD
+      A([Appeler la fonction]) --> B{Paramètre ?}
+      B -- int --> C[La fonction reçoit une copie]
+      B -- int * --> D[La fonction reçoit une adresse]
+      C --> E([L’original reste inchangé])
+      D --> F[ dereferencer pour modifier la cible ]`}
+  ]},
+  "structures": { intro:"La structure décrit un type; un objet concret possède ses propres champs.", diagrams:[
+    {title:"1. Définir les champs", caption:"Chaque champ a un nom et un type; typedef peut donner un nom plus court au type struct.", diagram:`flowchart TD
+      A([struct]) --> B[Déclarer champ nom]
+      B --> C[Déclarer champ points]
+      C --> D[Nommer le type avec typedef]
+      D --> E([Type Joueur])`},
+    {title:"2. Créer et utiliser un objet", caption:"L’opérateur point sélectionne un champ à partir d’une variable structure.", diagram:`flowchart TD
+      A([Déclarer Joueur joueur]) --> B[Initialiser les champs]
+      B --> C[Lire joueur.nom]
+      B --> D[Modifier joueur.points]
+      C --> E([Utiliser les données])
+      D --> E`}
+  ]},
+  "allocation": { intro:"Chaque appel a un rôle différent. Ces vues isolent réservation, extension et libération.", diagrams:[
+    {title:"1. malloc", caption:"malloc réserve des octets; le résultat doit être vérifié avant d’être utilisé.", diagram:`flowchart TD
+      A([Demander n octets]) --> B[malloc]
+      B --> C{Résultat NULL ?}
+      C -- Oui --> D[Signaler ou gérer l’échec]
+      C -- Non --> E[Initialiser avant de lire]`},
+    {title:"2. calloc", caption:"calloc réserve plusieurs éléments et met leurs octets à zéro.", diagram:`flowchart TD
+      A([Choisir nombre et taille]) --> B[calloc]
+      B --> C{Réservation réussie ?}
+      C -- Oui --> D[Utiliser les éléments initialisés à zéro]
+      C -- Non --> E[Gérer l’échec]`},
+    {title:"3. realloc", caption:"Conserver le résultat dans un pointeur temporaire pour garder l’ancien bloc si l’agrandissement échoue.", diagram:`flowchart TD
+      A([Ancien bloc valide]) --> B[Appeler realloc]
+      B --> C{Nouveau bloc obtenu ?}
+      C -- Oui --> D[Remplacer l’ancien pointeur]
+      C -- Non --> E[Ancien bloc toujours à libérer]`},
+    {title:"4. free", caption:"Une zone dynamique doit être libérée une seule fois après la dernière utilisation.", diagram:`flowchart TD
+      A([Dernière utilisation]) --> B[Appeler free]
+      B --> C[Ne plus déréférencer la zone]
+      C --> D[Mettre éventuellement le pointeur à NULL]`}
+  ]},
+  "pointeurs-fonction": { intro:"L’un choisit une seule cible; l’autre permet de sélectionner parmi plusieurs fonctions.", diagrams:[
+    {title:"1. Pointeur unique", caption:"Le pointeur garde l’adresse d’une fonction dont la signature correspond au type déclaré.", diagram:`flowchart TD
+      A([Déclarer le type du pointeur]) --> B[Assigner une fonction compatible]
+      B --> C[Appeler par le pointeur]
+      C --> D([Recevoir le résultat])`},
+    {title:"2. Tableau de pointeurs", caption:"L’indice choisit une entrée du tableau; cette entrée désigne ensuite la fonction à appeler.", diagram:`flowchart LR
+      A[Indice choisi] --> B[operations[indice]]
+      B --> C[Adresse de fonction]
+      C --> D[Appel avec arguments]`}
+  ]},
+  "variadiques": { intro:"Une fonction variadique doit connaître le nombre d’arguments et terminer proprement la lecture.", diagrams:[
+    {title:"1. Préparer la liste", caption:"va_start initialise le parcours après le dernier paramètre fixe.", diagram:`flowchart TD
+      A([Recevoir nombre]) --> B[Déclarer va_list]
+      B --> C[va_start après le paramètre fixe]
+      C --> D[Lire les arguments annoncés]`},
+    {title:"2. Consommer puis terminer", caption:"Chaque va_arg doit utiliser le type réellement passé; va_end clôt le parcours.", diagram:`flowchart TD
+      A([i = 0]) --> B{i < nombre ?}
+      B -- Oui --> C[va_arg avec le bon type]
+      C --> D[Mettre à jour le total et i]
+      D --> B
+      B -- Non --> E[va_end puis return]`}
+  ]},
+  "arguments": { intro:"argc donne la limite; argv[0] est le nom du programme et les arguments utilisateur commencent à 1.", diagrams:[
+    {title:"1. Lire un argument sûr", caption:"Vérifier argc avant d’utiliser un indice de argv évite de demander un argument absent.", diagram:`flowchart TD
+      A([Entrée dans main]) --> B[Lire argc]
+      B --> C{argc assez grand ?}
+      C -- Oui --> D[Lire argv[indice valide]]
+      C -- Non --> E[Afficher l’usage attendu]`},
+    {title:"2. Parcourir les arguments", caption:"On s’arrête avant argc; argv[argc] vaut un pointeur nul qui marque la fin.", diagram:`flowchart TD
+      A([i = 1]) --> B{i < argc ?}
+      B -- Oui --> C[Afficher argv[i]]
+      C --> D[i = i + 1]
+      D --> B
+      B -- Non --> E([Fin des arguments])`}
+  ]},
+  "valgrind": { intro:"Valgrind aide à repérer certains accès mémoire invalides; le rapport n’est pas une preuve que le programme est correct.", diagrams:[
+    {title:"1. Rechercher un accès hors limites", caption:"Pour un tableau de n éléments, toute lecture ou écriture doit utiliser un indice entre 0 et n - 1.", diagram:`flowchart TD
+      A([Choisir indice i]) --> B{i entre 0 et n - 1 ?}
+      B -- Oui --> C[Accéder au tableau]
+      B -- Non --> D[Accès hors limites]
+      D --> E[Valgrind peut le signaler]`},
+    {title:"2. Lire un rapport Valgrind", caption:"Relier le type d’erreur et la ligne de source au parcours qui a produit l’adresse fautive.", diagram:`flowchart TD
+      A([Lancer sous Valgrind]) --> B{Rapport mémoire ?}
+      B -- Oui --> C[Repérer l’accès et la ligne]
+      C --> D[Corriger la condition ou la durée de vie]
+      D --> A
+      B -- Non --> E([Poursuivre les vérifications])`}
+  ]},
+  "gdb": { intro:"L’arrêt et l’inspection de variables permettent de comparer l’intention du code aux valeurs réelles.", diagrams:[
+    {title:"1. Installer un point d’arrêt", caption:"Compiler avec les informations de débogage puis demander à GDB de s’arrêter à un emplacement.", diagram:`flowchart TD
+      A([Compiler avec -g]) --> B[Lancer gdb]
+      B --> C[break main ou ligne]
+      C --> D[run]
+      D --> E([Programme suspendu])`},
+    {title:"2. Avancer et inspecter", caption:"next avance sans entrer dans chaque fonction; print observe une expression à l’arrêt.", diagram:`flowchart TD
+      A([Arrêt courant]) --> B[next ou step]
+      B --> C[print expression]
+      C --> D{Valeur attendue ?}
+      D -- Non --> E[Corriger puis relancer]
+      D -- Oui --> F([Continuer])`}
+  ]},
+  "tableaux": { intro:"Les indices deviennent plus précis à chaque dimension; chaque boucle correspond à un axe.", diagrams:[
+    {title:"1. Tableau 1D", caption:"Une boucle fait évoluer un seul indice et traite les cases de gauche à droite.", diagram:`flowchart TD
+      A([i = 0]) --> B{i < longueur ?}
+      B -- Oui --> C[Traiter tableau[i]]
+      C --> D[i++]
+      D --> B
+      B -- Non --> E([Fin])`},
+    {title:"2. Tableau 2D", caption:"La boucle extérieure choisit une ligne; la boucle intérieure parcourt ses colonnes.", diagram:`flowchart TD
+      A([Choisir ligne]) --> B{Reste une ligne ?}
+      B -- Oui --> C[Parcourir colonnes]
+      C --> D[Traiter une cellule]
+      D --> C
+      B -- Non --> E([Fin de grille])`},
+    {title:"3. Tableau 3D", caption:"Chaque indice identifie un axe, par exemple bâtiment, étage et salle.", diagram:`flowchart TD
+      A([Choisir bâtiment]) --> B[Choisir étage]
+      B --> C[Choisir salle]
+      C --> D[Lire volume[bâtiment][étage][salle]]
+      D --> E[Avancer un indice]`}
+  ]},
+  "listes": { intro:"Chaque représentation porte sur les liens nécessaires et les conditions d’arrêt du parcours.", diagrams:[
+    {title:"1. Liste simplement chaînée", caption:"Le parcours suit next jusqu’à NULL.", diagram:`flowchart LR
+      A[tête] --> B[4]
+      B --> C[7]
+      C --> D[9]
+      D --> E([NULL])`},
+    {title:"2. Liste doublement chaînée", caption:"Chaque insertion doit maintenir cohérents les liens suivant et précédent.", diagram:`flowchart LR
+      A[4] <-->|suivant / précédent| B[7]
+      B <-->|suivant / précédent| C[9]`},
+    {title:"3. Liste circulaire", caption:"Le dernier lien revient à la tête; un parcours doit détecter ce retour pour s’arrêter.", diagram:`flowchart LR
+      A[tête 4] --> B[7]
+      B --> C[9]
+      C --> A`}
+  ]},
+  "hash-tables": { intro:"Le hachage propose un compartiment; une stratégie de collision détermine comment poursuivre.", diagrams:[
+    {title:"1. Insérer une clé", caption:"Calculer l’indice puis appliquer la règle de collision choisie.", diagram:`flowchart TD
+      A([Clé]) --> B[Calculer h(clé)]
+      B --> C{Case libre ?}
+      C -- Oui --> D[Insérer]
+      C -- Non --> E[Appliquer la stratégie de collision]
+      E --> C`},
+    {title:"2. Rechercher une clé", caption:"Une recherche doit refaire la même séquence de cases que l’insertion.", diagram:`flowchart TD
+      A([Clé à trouver]) --> B[Calculer h(clé)]
+      B --> C{Clé présente ?}
+      C -- Oui --> D([Valeur trouvée])
+      C -- Non --> E{Fin de la séquence ?}
+      E -- Non --> F[Examiner la case suivante]
+      F --> C
+      E -- Oui --> G([Clé absente])`}
+  ]},
+  "arbres": { intro:"Une vue suit la recherche; l’autre rappelle comment un parcours visite les nœuds.", diagrams:[
+    {title:"1. Chercher dans un arbre binaire", caption:"Chaque comparaison élimine un côté de l’arbre selon l’ordre des valeurs.", diagram:`flowchart TD
+      A([Comparer à la racine]) --> B{Égal ?}
+      B -- Oui --> C([Trouvé])
+      B -- Non --> D{Plus petit ?}
+      D -- Oui --> E[Aller à gauche]
+      D -- Non --> F[Aller à droite]
+      E --> A
+      F --> A`},
+    {title:"2. Parcours en ordre", caption:"Un parcours infixe visite gauche, nœud, puis droite; dans un arbre de recherche, les valeurs apparaissent triées.", diagram:`flowchart TD
+      A([Visiter un nœud]) --> B[Parcourir gauche]
+      B --> C[Traiter le nœud]
+      C --> D[Parcourir droite]
+      D --> E([Retour])`}
+  ]},
+  "tri": { intro:"Les petits diagrammes montrent un passage de tri et la décision d’échanger deux valeurs voisines.", diagrams:[
+    {title:"1. Comparer deux voisins", caption:"Le tri à bulles échange uniquement si le voisin de gauche est plus grand.", diagram:`flowchart TD
+      A([Choisir voisins i et i+1]) --> B{gauche > droite ?}
+      B -- Oui --> C[Échanger les deux valeurs]
+      B -- Non --> D[Garder leur ordre]
+      C --> E([Paire suivante])
+      D --> E`},
+    {title:"2. Répéter des passages", caption:"Chaque passage compare des paires voisines; on réduit ensuite la partie qui reste à examiner.", diagram:`flowchart TD
+      A([Début du passage]) --> B[Comparer toutes les paires restantes]
+      B --> C{Un échange est requis ?}
+      C -- Oui --> D[Échanger]
+      C -- Non --> E[Passer à la paire suivante]
+      D --> E
+      E --> F{Fin du passage ?}
+      F -- Non --> B
+      F -- Oui --> G([Raccourcir la partie à trier])`}
+  ]},
+  "complexite": { intro:"Une opération qui se répète une fois par élément croît différemment de deux parcours imbriqués.", diagrams:[
+    {title:"1. Une boucle sur n éléments", caption:"Le corps est exécuté n fois; doubler n double le nombre d’opérations dominant.", diagram:`flowchart TD
+      A([n éléments]) --> B[Une opération par élément]
+      B --> C[n opérations]
+      C --> D([O(n)])`},
+    {title:"2. Deux boucles imbriquées", caption:"Pour chaque élément extérieur, la boucle intérieure parcourt n éléments supplémentaires.", diagram:`flowchart TD
+      A([n lignes]) --> B[Pour chaque ligne, parcourir n colonnes]
+      B --> C[n × n opérations]
+      C --> D([O(n²)])`}
+  ]}
 };

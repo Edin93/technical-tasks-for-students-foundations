@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Douze défis progressifs en C sur les tableaux d’entiers et de caractères, les boucles et les indices.">
+  <meta name="description" content="Seize défis progressifs en C sur les tableaux d’entiers et de caractères, les boucles, les indices et les tableaux multidimensionnels.">
   <title>Défis C · Tableaux | C·Lab</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
   <header class="site-header"><a class="site-name" href="index.html">C·Lab</a></header>
-  <main class="exercise-page markdown-body">
+  <main class="exercise-page markdown-body" data-challenge-prefix="tableaux">
     <a class="back-link" href="defis.html">← Tous les cahiers de défis</a>
     <p class="eyebrow">Entraînement en C · Tableaux</p>
     <h1>Défis sur les tableaux</h1>
     <p>Un tableau rassemble plusieurs valeurs du même type sous un seul nom. Dans ce cahier, tu vas d’abord parcourir des données existantes, puis créer tes propres tableaux d’entiers et de caractères. Les exercices demandent parfois une condition, <code>continue</code> ou <code>break</code>. Les consignes et les résultats attendus sont fournis, mais aucun programme corrigé ne l’est.</p>
     <div class="challenge-principle"><strong>Repère avant chaque boucle</strong><p>Note la taille du tableau, l’indice de départ et la dernière position valide. Pour un tableau de taille <code>n</code>, les indices vont de <code>0</code> à <code>n - 1</code>. En 2D et 3D, chaque axe possède sa propre limite.</p></div>
-    <nav aria-label="Sommaire des défis" id="parcours"><h2>Parcours conseillé · 12 défis</h2><ol class="challenge-index">
+    <nav aria-label="Sommaire des défis" id="parcours"><h2>Parcours conseillé · 16 défis</h2><ol class="challenge-index">
       <li><a href="#parcours-int">Afficher les entiers d’un tableau avec for</a></li>
       <li><a href="#parcours-inverse">Parcourir un tableau à l’envers avec while</a></li>
       <li><a href="#parcours-condition">Afficher seulement les valeurs positives</a></li>
@@ -29,6 +29,10 @@
       <li><a href="#tableau-3d">Créer et parcourir un tableau 3D</a></li>
       <li><a href="#chaine-parcours">Parcourir une chaîne de caractères</a></li>
       <li><a href="#chaine-creer">Construire un tableau de caractères</a></li>
+      <li><a href="#grille-recherche">Trouver une place libre dans une grille avec break</a></li>
+      <li><a href="#volume-totaux">Calculer un total par bâtiment dans un tableau 3D</a></li>
+      <li><a href="#chaine-inverser">Inverser un tableau de caractères en place</a></li>
+      <li><a href="#volume-filtrer">Filtrer des mesures positives dans un tableau 3D</a></li>
     </ol></nav>
 
     <section class="challenge-stage"><p class="eyebrow">Étape 1 · Lire et parcourir</p><h2>Faire défiler les cases</h2><p>Dans les six premiers défis, le tableau existe déjà dans l’énoncé. Concentre-toi sur les indices, l’ordre du parcours et la décision à prendre pour chaque élément.</p></section>
@@ -128,9 +132,37 @@ E</code></pre>
 Nombre de lettres : 4</code></pre>
     </section>
 
+    <section class="challenge-stage"><p class="eyebrow">Étape 4 · Combiner dimensions et décisions</p><h2>Parcourir, choisir et transformer</h2><p>Les quatre derniers défis combinent plusieurs tableaux avec des conditions. Suis chaque indice et vérifie quand une boucle doit continuer ou s’arrêter.</p></section>
+    <section class="exercise-card" id="grille-recherche">
+      <p class="challenge-level level-practice">Défi 13 · Approfondir</p><h2>Trouver une place libre dans une grille</h2>
+      <p>Une grille de sièges est représentée par <code>{{1,1,1,1}, {1,0,1,0}, {1,1,1,1}}</code>. La valeur <code>1</code> signifie « réservée » et <code>0</code> signifie « libre ». Parcours la grille ligne par ligne et affiche les indices de la première place libre seulement.</p>
+      <p><strong>À respecter :</strong> utilise deux boucles et <code>break</code> pour quitter la recherche dans la boucle intérieure. Empêche aussi la boucle extérieure de recommencer après la découverte. Les indices commencent à zéro.</p>
+      <h3>Sortie attendue</h3><pre><code>Première place libre : ligne 1, colonne 1</code></pre>
+    </section>
+    <section class="exercise-card" id="volume-totaux">
+      <p class="challenge-level level-build">Défi 14 · Approfondir</p><h2>Calculer un total par bâtiment dans un tableau 3D</h2>
+      <p>Utilise un tableau de dimensions <code>2 × 2 × 3</code> contenant les températures <code>{{{18,20,19},{17,18,21}}, {{22,23,20},{19,21,24}}}</code>. Calcule la somme des températures de chaque bâtiment et affiche un total par bâtiment.</p>
+      <p><strong>À respecter :</strong> une boucle parcourt les bâtiments, une les étages et une les salles. Remets le total à zéro au début de chaque bâtiment.</p>
+      <h3>Sortie attendue</h3><pre><code>Bâtiment 1 : 113
+Bâtiment 2 : 129</code></pre>
+    </section>
+    <section class="exercise-card" id="chaine-inverser">
+      <p class="challenge-level level-build">Défi 15 · Approfondir</p><h2>Inverser un tableau de caractères en place</h2>
+      <p>Déclare un tableau de caractères contenant <code>LUNE</code>. Inverse son contenu en échangeant les caractères depuis les deux extrémités, puis affiche la chaîne obtenue.</p>
+      <p><strong>À respecter :</strong> utilise un indice gauche et un indice droit qui se rapprochent. Échange les caractères avec une variable temporaire. N’utilise pas un second tableau de caractères.</p>
+      <h3>Sortie attendue</h3><pre><code>ENUL</code></pre>
+    </section>
+    <section class="exercise-card" id="volume-filtrer">
+      <p class="challenge-level level-build">Défi 16 · Approfondir</p><h2>Compter les mesures positives dans un tableau 3D</h2>
+      <p>La station stocke les valeurs <code>{{{-2,4},{0,8}}, {{3,-1},{6,5}}}</code> dans un tableau de dimensions <code>2 × 2 × 2</code>. Parcours toutes les cases et compte les valeurs strictement positives.</p>
+      <p><strong>À respecter :</strong> utilise trois boucles imbriquées. Tu peux employer <code>continue</code> pour ignorer les valeurs nulles et négatives, mais les indices doivent tout de même avancer correctement.</p>
+      <h3>Sortie attendue</h3><pre><code>Mesures positives : 5</code></pre>
+    </section>
+
     <section class="challenge-finish"><h2>Besoin d’un rappel ?</h2><p>Revois le cours sur les types ou les tableaux, puis reviens ici et essaie à nouveau sans chercher de corrigé.</p><div class="button-row"><a class="button button-primary" href="cours.html?module=types-tableaux">Types et premiers tableaux</a><a class="button button-outline" href="cours.html?module=tableaux">Tableaux 1D, 2D et 3D</a><a class="button button-outline" href="defis.html">Tous les cahiers</a></div></section>
   </main>
   <footer class="site-footer">C·Lab · Parcours conseillé : les six premiers défis, puis les tableaux multidimensionnels et les chaînes.</footer>
   <script src="assets/site.js"></script>
+  <script src="assets/challenge-pages.js"></script>
 </body>
 </html>
