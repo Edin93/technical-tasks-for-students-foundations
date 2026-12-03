@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Douze défis progressifs en C sur les tableaux d’entiers et de caractères, les boucles et les indices.">
+  <title>Défis C · Tableaux | C·Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header"><a class="site-name" href="index.html">C·Lab</a></header>
+  <main class="exercise-page markdown-body">
+    <a class="back-link" href="defis.html">← Tous les cahiers de défis</a>
+    <p class="eyebrow">Entraînement en C · Tableaux</p>
+    <h1>Défis sur les tableaux</h1>
+    <p>Un tableau rassemble plusieurs valeurs du même type sous un seul nom. Dans ce cahier, tu vas d’abord parcourir des données existantes, puis créer tes propres tableaux d’entiers et de caractères. Les exercices demandent parfois une condition, <code>continue</code> ou <code>break</code>. Les consignes et les résultats attendus sont fournis, mais aucun programme corrigé ne l’est.</p>
+    <div class="challenge-principle"><strong>Repère avant chaque boucle</strong><p>Note la taille du tableau, l’indice de départ et la dernière position valide. Pour un tableau de taille <code>n</code>, les indices vont de <code>0</code> à <code>n - 1</code>. En 2D et 3D, chaque axe possède sa propre limite.</p></div>
+    <nav aria-label="Sommaire des défis" id="parcours"><h2>Parcours conseillé · 12 défis</h2><ol class="challenge-index">
+      <li><a href="#parcours-int">Afficher les entiers d’un tableau avec for</a></li>
+      <li><a href="#parcours-inverse">Parcourir un tableau à l’envers avec while</a></li>
+      <li><a href="#parcours-condition">Afficher seulement les valeurs positives</a></li>
+      <li><a href="#parcours-continue">Ignorer les mesures absentes avec continue</a></li>
+      <li><a href="#parcours-break">Arrêter la recherche avec break</a></li>
+      <li><a href="#parcours-compter">Compter les nombres pairs et impairs</a></li>
+      <li><a href="#tableau-1d">Créer un tableau 1D de mesures</a></li>
+      <li><a href="#tableau-2d">Créer et afficher une grille 2D</a></li>
+      <li><a href="#tableau-2d-lignes">Calculer un total pour chaque rangée</a></li>
+      <li><a href="#tableau-3d">Créer et parcourir un tableau 3D</a></li>
+      <li><a href="#chaine-parcours">Parcourir une chaîne de caractères</a></li>
+      <li><a href="#chaine-creer">Construire un tableau de caractères</a></li>
+    </ol></nav>
+
+    <section class="challenge-stage"><p class="eyebrow">Étape 1 · Lire et parcourir</p><h2>Faire défiler les cases</h2><p>Dans les six premiers défis, le tableau existe déjà dans l’énoncé. Concentre-toi sur les indices, l’ordre du parcours et la décision à prendre pour chaque élément.</p></section>
+    <section class="exercise-card" id="parcours-int">
+      <p class="challenge-level level-start">Défi 01 · Débuter</p><h2>Afficher les entiers d’un tableau avec <code>for</code></h2>
+      <p>Déclare dans <code>main</code> un tableau d’entiers contenant les valeurs <code>18, 21, 17, 24</code>. Parcours toutes ses cases avec une boucle <code>for</code> et affiche chaque valeur dans l’ordre, séparée par une espace. Termine par un retour à la ligne.</p>
+      <p><strong>À respecter :</strong> calcule la longueur à partir du tableau avec <code>sizeof</code>; n’écris pas le nombre de cases dans le test de la boucle. Ne lis jamais la case dont l’indice est égal à la longueur.</p>
+      <h3>Sortie attendue</h3><pre><code>18 21 17 24</code></pre>
+    </section>
+    <section class="exercise-card" id="parcours-inverse">
+      <p class="challenge-level level-start">Défi 02 · Débuter</p><h2>Parcourir un tableau à l’envers avec <code>while</code></h2>
+      <p>Déclare un tableau d’entiers avec <code>3, 5, 2, 4</code>. Affiche son contenu du dernier élément au premier à l’aide d’une boucle <code>while</code>. Sépare les valeurs par une espace et termine la ligne proprement.</p>
+      <p><strong>À respecter :</strong> commence avec un indice désignant la dernière case valide. Continue tant que l’indice reste supérieur ou égal à zéro, puis décrémente-le une seule fois par tour.</p>
+      <h3>Sortie attendue</h3><pre><code>4 2 5 3</code></pre>
+    </section>
+    <section class="exercise-card" id="parcours-condition">
+      <p class="challenge-level level-practice">Défi 03 · Pratiquer</p><h2>Afficher seulement les valeurs positives</h2>
+      <p>Parcours le tableau <code>{-4, 8, 0, 13, -1, 22}</code> avec une boucle. Ajoute une condition afin d’afficher les valeurs strictement positives seulement. Le zéro et les valeurs négatives ne doivent pas apparaître.</p>
+      <p><strong>À respecter :</strong> la condition se vérifie pour chaque élément. Garde l’ordre d’origine du tableau et sépare les valeurs affichées par une espace.</p>
+      <h3>Sortie attendue</h3><pre><code>8 13 22</code></pre>
+    </section>
+    <section class="exercise-card" id="parcours-continue">
+      <p class="challenge-level level-practice">Défi 04 · Pratiquer</p><h2>Ignorer les mesures absentes avec <code>continue</code></h2>
+      <p>Le tableau <code>{14, -999, 18, 19, -999, 23}</code> contient des relevés d’un capteur. La valeur <code>-999</code> représente une mesure absente. Parcours le tableau et affiche les mesures disponibles en utilisant <code>continue</code> pour passer le reste du tour quand la sentinelle apparaît.</p>
+      <p><strong>À respecter :</strong> n’affiche jamais <code>-999</code>. Après <code>continue</code>, la boucle doit passer à l’indice suivant sans bloquer.</p>
+      <h3>Sortie attendue</h3><pre><code>14 18 19 23</code></pre>
+    </section>
+    <section class="exercise-card" id="parcours-break">
+      <p class="challenge-level level-practice">Défi 05 · Pratiquer</p><h2>Arrêter la recherche avec <code>break</code></h2>
+      <p>Parcours les valeurs <code>{18, 24, 29, 33, 22}</code>, qui représentent des températures successives. Affiche chaque mesure jusqu’à la première valeur supérieure à <code>30</code>. Quand cette mesure est trouvée, utilise <code>break</code> pour quitter la boucle; n’affiche ni cette mesure ni celles qui viennent après elle.</p>
+      <p><strong>À respecter :</strong> place le test d’arrêt avant l’affichage de la valeur courante. L’instruction <code>break</code> termine la boucle, contrairement à <code>continue</code>.</p>
+      <h3>Sortie attendue</h3><pre><code>18 24 29</code></pre>
+    </section>
+    <section class="exercise-card" id="parcours-compter">
+      <p class="challenge-level level-practice">Défi 06 · Pratiquer</p><h2>Compter les nombres pairs et impairs</h2>
+      <p>Parcours le tableau <code>{4, 7, 10, 3, 0}</code>. Utilise une condition pour décider si chaque valeur est paire ou impaire, puis augmente le compteur correspondant. Affiche les deux compteurs après la boucle.</p>
+      <p><strong>À respecter :</strong> initialise les deux compteurs à zéro avant le parcours. Le zéro est pair, car son reste après une division entière par deux est égal à zéro.</p>
+      <h3>Sortie attendue</h3><pre><code>Pairs : 3
+Impairs : 2</code></pre>
+    </section>
+
+    <section class="challenge-stage"><p class="eyebrow">Étape 2 · Construire des tableaux</p><h2>Choisir les dimensions avec soin</h2><p>Tu vas maintenant déclarer et initialiser les collections toi-même. Pour les tableaux multidimensionnels, associe chaque indice à une dimension et garde la dimension la plus à droite dans la boucle la plus intérieure.</p></section>
+    <section class="exercise-card" id="tableau-1d">
+      <p class="challenge-level level-build">Défi 07 · Construire</p><h2>Créer un tableau 1D de mesures</h2>
+      <p>Crée un tableau 1D d’entiers contenant cinq relevés d’humidité du sol : <code>31, 28, 34, 26, 30</code>. Parcours ensuite toutes les cases avec une boucle et affiche une ligne par mesure, en indiquant son indice et sa valeur.</p>
+      <p><strong>À respecter :</strong> la première mesure a l’indice <code>0</code>. Calcule la longueur du tableau plutôt que de recopier la constante <code>5</code> dans la condition de boucle.</p>
+      <h3>Sortie attendue</h3><pre><code>Indice 0 : 31
+Indice 1 : 28
+Indice 2 : 34
+Indice 3 : 26
+Indice 4 : 30</code></pre>
+    </section>
+    <section class="exercise-card" id="tableau-2d">
+      <p class="challenge-level level-build">Défi 08 · Construire</p><h2>Créer et afficher une grille 2D</h2>
+      <p>Représente trois rangées de quatre sièges réservés. Crée un tableau d’entiers à deux dimensions dans lequel <code>1</code> signifie « réservé » et <code>0</code> signifie « libre ». Utilise les rangées <code>{1,0,1,1}</code>, <code>{0,0,1,0}</code> et <code>{1,1,0,1}</code>. Affiche la grille ligne par ligne avec deux boucles imbriquées.</p>
+      <p><strong>À respecter :</strong> la boucle extérieure choisit une rangée; la boucle intérieure parcourt ses quatre colonnes. Ajoute un retour à la ligne après chaque rangée et une espace entre les cellules.</p>
+      <h3>Sortie attendue</h3><pre><code>1 0 1 1
+0 0 1 0
+1 1 0 1</code></pre>
+    </section>
+    <section class="exercise-card" id="tableau-2d-lignes">
+      <p class="challenge-level level-build">Défi 09 · Construire</p><h2>Calculer un total pour chaque rangée</h2>
+      <p>Le tableau 2D contient les points obtenus par trois équipes pendant quatre manches : <code>{{12, 15, 9, 14}, {8, 10, 11, 13}, {16, 7, 12, 10}}</code>. Parcours chaque rangée, calcule son total, puis affiche un total par équipe.</p>
+      <p><strong>À respecter :</strong> remets le total de rangée à zéro au début de chaque nouvelle rangée. La boucle intérieure additionne uniquement les quatre valeurs de la rangée courante.</p>
+      <h3>Sortie attendue</h3><pre><code>Équipe 1 : 50
+Équipe 2 : 42
+Équipe 3 : 45</code></pre>
+    </section>
+    <section class="exercise-card" id="tableau-3d">
+      <p class="challenge-level level-build">Défi 10 · Approfondir</p><h2>Créer et parcourir un tableau 3D</h2>
+      <p>Une station observe deux bâtiments, chacun avec deux étages et trois salles. Crée un tableau d’entiers 3D de dimensions <code>2 × 2 × 3</code> et range les températures suivantes : bâtiment 1, étages <code>{18,20,19}</code> et <code>{17,18,21}</code>; bâtiment 2, étages <code>{22,23,20}</code> et <code>{19,21,24}</code>.</p>
+      <p>Avec trois boucles imbriquées, affiche le nom du bâtiment puis les mesures de chaque étage sur sa propre ligne.</p>
+      <p><strong>À respecter :</strong> une boucle parcourt les bâtiments, une les étages et une les salles. Chaque indice doit respecter sa dimension; les tailles sont différentes et ne doivent pas être confondues.</p>
+      <h3>Sortie attendue</h3><pre><code>Bâtiment 1
+18 20 19
+17 18 21
+Bâtiment 2
+22 23 20
+19 21 24</code></pre>
+    </section>
+
+    <section class="challenge-stage"><p class="eyebrow">Étape 3 · Texte et caractères</p><h2>Construire une chaîne C</h2><p>Une chaîne C est un tableau de caractères qui se termine par le caractère nul <code>'\0'</code>. Ce caractère indique à plusieurs fonctions où le texte se termine; il ne fait pas partie des lettres à afficher.</p></section>
+    <section class="exercise-card" id="chaine-parcours">
+      <p class="challenge-level level-practice">Défi 11 · Pratiquer</p><h2>Parcourir une chaîne de caractères</h2>
+      <p>Déclare une chaîne contenant le nom de la station <code>LUNE</code>. Parcours ses caractères avec une boucle et affiche une lettre par ligne. La boucle doit s’arrêter à la rencontre de <code>'\0'</code>, sans afficher ce caractère.</p>
+      <p><strong>À respecter :</strong> le dernier indice utile du texte contient le caractère nul. Ne parcours pas une case après ce marqueur et ne suppose pas que la chaîne occupe seulement autant d’octets que ses lettres.</p>
+      <h3>Sortie attendue</h3><pre><code>L
+U
+N
+E</code></pre>
+    </section>
+    <section class="exercise-card" id="chaine-creer">
+      <p class="challenge-level level-build">Défi 12 · Approfondir</p><h2>Construire un tableau de caractères</h2>
+      <p>Construis un tableau de caractères qui contient le mot <code>CODE</code> en plaçant chaque lettre dans une case et en ajoutant le caractère nul de fin. Affiche d’abord le mot comme une chaîne, puis parcours ses lettres pour en compter le nombre.</p>
+      <p><strong>À respecter :</strong> réserve une case de plus que le nombre de lettres pour le terminateur <code>'\0'</code>. Le compteur augmente pour chaque lettre, mais pas pour le terminateur.</p>
+      <h3>Sortie attendue</h3><pre><code>Mot : CODE
+Nombre de lettres : 4</code></pre>
+    </section>
+
+    <section class="challenge-finish"><h2>Besoin d’un rappel ?</h2><p>Revois le cours sur les types ou les tableaux, puis reviens ici et essaie à nouveau sans chercher de corrigé.</p><div class="button-row"><a class="button button-primary" href="cours.html?module=types-tableaux">Types et premiers tableaux</a><a class="button button-outline" href="cours.html?module=tableaux">Tableaux 1D, 2D et 3D</a><a class="button button-outline" href="defis.html">Tous les cahiers</a></div></section>
+  </main>
+  <footer class="site-footer">C·Lab · Parcours conseillé : les six premiers défis, puis les tableaux multidimensionnels et les chaînes.</footer>
+  <script src="assets/site.js"></script>
+</body>
+</html>

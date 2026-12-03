@@ -1,0 +1,64 @@
+window.CARD_SETS = [
+{
+ id:"premiers-pas", label:"Premiers pas", cards:[
+  {q:"Que fait GCC ?", a:"Il transforme le code C en programme exécutable.", detail:"GCC lance généralement plusieurs étapes : prétraitement, compilation, assemblage et édition de liens. Ajoute des avertissements pour repérer les erreurs tôt.", code:"gcc -std=c11 -Wall -Wextra -Wpedantic jeu.c -o jeu", lesson:"gcc"},
+  {q:"À quoi sert -o jeu ?", a:"À nommer le programme produit.", detail:"Dans la commande, le fichier source vient avant -o et le nom de sortie après. Sous Linux, on lance ensuite ./jeu.", code:"gcc jeu.c -o jeu", lesson:"gcc"},
+  {q:"Le C est-il compilé et typé ?", a:"Oui : les types sont principalement vérifiés à la compilation.", detail:"int sert aux entiers, char aux caractères. Le compilateur vérifie beaucoup d’incohérences, mais le C ne contrôle pas automatiquement toutes les limites mémoire.", code:"int distance = 12;", lesson:"langage-c"},
+  {q:"Quand une variable reçoit-elle sa première valeur ?", a:"À son initialisation.", detail:"Une variable locale déclarée sans valeur initiale ne devient pas automatiquement zéro. Donne-lui une valeur avant de la lire.", code:"int lanternes = 4;", lesson:"variables"},
+  {q:"Que fait const ?", a:"Il empêche de modifier cet objet après l’initialisation.", detail:"const indique l’intention et permet au compilateur de rejeter une affectation ultérieure. Pour un paramètre tableau, const indique que la fonction ne modifie pas ses éléments.", code:"const int capacite = 8;", lesson:"constantes"},
+  {q:"Quel indice désigne le premier élément d’un tableau C ?", a:"L’indice 0.", detail:"Pour int a[4], les indices valides sont 0, 1, 2 et 3. Le nombre d’éléments n’est pas un indice valide.", code:"int a[4] = {6, 2, 9, 1};\\nint premier = a[0];", lesson:"types-tableaux"},
+  {q:"Comment une chaîne C sait-elle où elle se termine ?", a:"Elle finit par le caractère nul '\\0'.", detail:"La chaîne \"Mars\" occupe cinq caractères, car elle contient M, a, r, s puis '\\0'. Prévois cet octet final dans un tableau de char.", code:"char nom[] = \"Mars\";", lesson:"types-tableaux"},
+  {q:"Quelle différence entre char et char[] ?", a:"char contient un caractère; char[] peut contenir plusieurs caractères.", detail:"Une constante caractère s’écrit entre apostrophes, comme 'M'. Une chaîne s’écrit entre guillemets, comme \"Milo\".", code:"char initiale = 'M';\\nchar nom[] = \"Milo\";", lesson:"types-tableaux"}
+]
+},
+{
+ id:"controle", label:"Choisir et répéter", cards:[
+  {q:"Quand choisir for ?", a:"Quand le parcours ou le nombre de tours est connu.", detail:"L’initialisation, la condition et la mise à jour sont visibles dans le même en-tête. Pour un tableau de n éléments, teste souvent i < n.", code:"for (int i = 0; i < n; i++) { ... }", lesson:"boucles"},
+  {q:"Quand choisir while ?", a:"Quand on répète tant qu’une condition reste vraie.", detail:"La condition est testée avant chaque passage. Si elle est fausse dès le départ, le corps ne s’exécute pas.", code:"while (batterie > 0) { batterie--; }", lesson:"boucles"},
+  {q:"Quand choisir do while ?", a:"Quand le bloc doit s’exécuter au moins une fois.", detail:"Le test arrive après le corps; le point-virgule à la fin de while(condition); est requis.", code:"do { afficher_menu(); } while (choix_invalide);", lesson:"boucles"},
+  {q:"if séparés ou chaîne else if ?", a:"If séparés évaluent plusieurs décisions; else if choisit une seule branche.", detail:"Deux faits peuvent être vrais ensemble : utilise deux if. Pour une seule catégorie parmi plusieurs, relie les branches avec else if et termine souvent par else.", code:"if (pluie) parapluie();\\nif (froid) manteau();", lesson:"conditions"},
+  {q:"Quand switch est-il pratique ?", a:"Pour choisir entre plusieurs valeurs discrètes d’une même expression.", detail:"Chaque case compare une valeur constante exacte. Pour des plages ou des conditions combinées, une chaîne if/else est plus claire.", code:"switch (commande) { case 'p': pause(); break; default: aide(); }", lesson:"switch"},
+  {q:"Que fait break ?", a:"Il sort de la boucle ou du switch le plus proche.", detail:"Dans un switch placé dans une boucle, break quitte d’abord le switch. Il faut une autre logique si l’on veut aussi terminer la boucle extérieure.", code:"if (trouve) break;", lesson:"ruptures"},
+  {q:"Que fait continue ?", a:"Il passe à l’itération suivante de la boucle la plus proche.", detail:"Il ne quitte pas toute la boucle. Dans une boucle for, l’étape de mise à jour est exécutée avant le prochain test.", code:"if (case_fermee) continue;", lesson:"ruptures"},
+  {q:"Un if peut-il être arrêté par break ?", a:"Non. break agit sur un switch ou une boucle englobante.", detail:"if choisit simplement s’il faut exécuter son bloc. break peut apparaître dans le bloc if uniquement si ce bloc est lui-même dans une boucle ou un switch.", code:"if (termine) break; /* seulement dans une boucle/switch */", lesson:"ruptures"}
+]
+},
+{
+ id:"fonctions-memoire", label:"Fonctions et mémoire", cards:[
+  {q:"À quoi sert un prototype ?", a:"À annoncer la signature d’une fonction avant son appel.", detail:"Le compilateur connaît ainsi le nom, les types de paramètres et le type de retour. Le prototype se termine par un point-virgule.", code:"int total(int a, int b);", lesson:"fonctions"},
+  {q:"Comment déclarer une fonction sans paramètre ?", a:"Avec void dans la liste : action(void).", detail:"En C moderne, void signifie explicitement qu’aucun argument n’est attendu. Une liste vide action() n’est pas la même déclaration.", code:"void afficher_menu(void);", lesson:"fonctions"},
+  {q:"Le C passe-t-il les paramètres par référence ?", a:"Non : les arguments sont passés par valeur, y compris les pointeurs.", detail:"Pour modifier l’objet de l’appelant, passe l’adresse de cet objet. La fonction reçoit une copie de l’adresse et peut modifier l’objet pointé.", code:"void incrementer(int *x) { (*x)++; }", lesson:"pointeurs"},
+  {q:"Que signifie int **p ?", a:"p pointe vers un pointeur vers int.", detail:"Une étoile supplémentaire ajoute un niveau d’indirection : int * pointe vers int, int ** vers int *, int *** vers int **. Chaque déréférencement doit viser une adresse valide.", code:"int valeur = 3; int *p = &valeur; int **pp = &p;", lesson:"pointeurs"},
+  {q:"Quelle différence entre malloc et calloc ?", a:"malloc réserve sans initialiser; calloc réserve et met les octets à zéro.", detail:"Vérifie le résultat avant usage. Pour dimensionner un tableau, sizeof *p garde le calcul lié au type pointé.", code:"int *p = calloc(n, sizeof *p);", lesson:"allocation"},
+  {q:"Comment utiliser realloc sans perdre l’ancienne adresse ?", a:"Garder son résultat temporairement.", detail:"Si realloc échoue pour une taille non nulle, l’ancienne zone reste valide. Une affectation directe pourrait remplacer son adresse par NULL.", code:"int *tmp = realloc(p, n * sizeof *p);\\nif (tmp != NULL) p = tmp;", lesson:"allocation"},
+  {q:"Que veut dire typedef ?", a:"Créer un alias de nom pour un type existant.", detail:"Avec typedef, on peut écrire Palette au lieu de struct Palette. L’alias rend le code plus court mais ne change pas la représentation.", code:"typedef struct Palette Palette;", lesson:"structures"},
+  {q:"Que faut-il faire après la dernière utilisation d’une zone allouée ?", a:"La libérer avec free une seule fois.", detail:"Après free, l’adresse ne doit plus être déréférencée. Une zone oubliée peut fuir; une libération répétée est invalide.", code:"free(zone);\\nzone = NULL;", lesson:"allocation"}
+]
+}
+
+,
+{
+ id:"outils", label:"Outils et notions avancées", cards:[
+  {q:"Comment lire un pointeur de fonction ?", a:"Il décrit le type de fonction qu’il peut désigner.", detail:"int (*operation)(int, int) est un pointeur vers une fonction qui prend deux int et renvoie int. Les parenthèses autour de *operation sont déterminantes.", code:"int (*operation)(int, int) = addition;", lesson:"pointeurs-fonction"},
+  {q:"Un tableau de pointeurs de fonction, c’est quoi ?", a:"Plusieurs pointeurs du même type rangés dans un tableau.", detail:"Dans int (*actions[3])(int, int), actions est le tableau. Un seul pointeur serait int (*action)(int, int).", code:"int (*actions[2])(int, int) = {addition, multiplier};", lesson:"pointeurs-fonction"},
+  {q:"Qu’est-ce qui rend une fonction variadique délicate ?", a:"Le code doit déjà connaître le nombre et le type des arguments supplémentaires.", detail:"<stdarg.h> donne va_list, va_start, va_arg et va_end. Lire un argument avec le mauvais type ou au-delà du nombre fourni est un comportement indéfini.", code:"va_list args; va_start(args, compte);\\nint x = va_arg(args, int); va_end(args);", lesson:"variadiques"},
+  {q:"Quelles données contiennent argc et argv ?", a:"argc compte les mots; argv contient les mots comme chaînes.", detail:"argv[0] est le nom du programme et les options commencent généralement à argv[1]. Vérifie argc avant tout accès.", code:"int main(int argc, char *argv[])", lesson:"arguments"},
+  {q:"Quels premiers gestes dans GDB ?", a:"Placer un point d’arrêt, lancer, avancer et observer.", detail:"Compile avec -g -O0. break pose un arrêt, run démarre, next avance sans entrer dans une fonction, step y entre et print lit une variable.", code:"gdb ./app\\n(gdb) break main\\n(gdb) run\\n(gdb) print score", lesson:"gdb"},
+  {q:"À quoi sert Valgrind Memcheck ?", a:"À repérer des accès mémoire invalides, des valeurs indéfinies et des fuites observées.", detail:"Compile avec -g, lance le programme sous Memcheck et lis d’abord le premier rapport. Seuls les chemins exécutés sont examinés.", code:"valgrind --leak-check=full ./app", lesson:"valgrind"},
+  {q:"Cite trois erreurs de durée de vie mémoire.", a:"Fuite, use-after-free et double free.", detail:"On peut aussi lire une valeur non initialisée ou accéder hors limites. Ces bugs peuvent donner des résultats instables ou corrompre d’autres données.", code:"allouer → vérifier → utiliser → libérer une fois", lesson:"valgrind"}
+ ]
+},
+{
+ id:"structures-algorithmes", label:"Structures et algorithmes", cards:[
+  {q:"Quel est le rôle d’un tableau 1D ?", a:"Stocker une séquence de valeurs du même type.", detail:"Les indices démarrent à zéro et un tableau simple a une taille fixe. L’accès direct par indice est rapide.", code:"int scores[4] = {8, 6, 9, 7};", lesson:"tableaux"},
+  {q:"Comment représenter une grille 2D ?", a:"Avec un tableau de rangées et de colonnes.", detail:"Pour int grille[2][3], les indices de rangée sont 0–1 et les colonnes 0–2. Deux boucles imbriquées parcourent naturellement les cellules.", code:"grille[rangee][colonne]", lesson:"tableaux"},
+  {q:"Comment lire un tableau 3D ?", a:"Comme des couches, des rangées puis des colonnes.", detail:"Dans int cube[2][3][4], il y a deux couches, trois rangées et quatre colonnes par rangée. Le dernier indice varie le plus rapidement.", code:"cube[couche][rangee][colonne]", lesson:"tableaux"},
+  {q:"Comment s’arrête le parcours d’une liste simplement chaînée ?", a:"Quand le lien suivant vaut NULL.", detail:"On part de la tête et on avance maillon par maillon. Le maillon final pointe vers NULL; déplacer un pointeur de parcours ne doit pas faire perdre la tête.", code:"while (p != NULL) p = p->suivant;", lesson:"listes"},
+  {q:"Qu’ajoute une liste doublement chaînée ?", a:"Un lien vers le maillon précédent.", detail:"Elle permet le parcours dans les deux sens, mais chaque insertion ou suppression doit maintenir deux liens. Une liste circulaire utilise un lien de retour vers la tête et nécessite une règle d’arrêt différente.", code:"struct Noeud *precedent, *suivant;", lesson:"listes"},
+  {q:"Pourquoi une table de hachage peut-elle être rapide ?", a:"Elle calcule un compartiment depuis la clé.", detail:"La recherche moyenne peut être proche de O(1), mais deux clés peuvent subir une collision. Il faut alors comparer les clés dans le compartiment ou sonder d’autres cases.", code:"indice = hacher(cle) % capacite;", lesson:"hash-tables"},
+  {q:"Qu’est-ce qui rend un arbre de recherche binaire utile ?", a:"La règle gauche < nœud < droite guide la recherche.", detail:"Un arbre équilibré peut chercher en O(log n). Un arbre dégénéré ressemble à une liste et perd cet avantage.", code:"cible < noeud->valeur ? gauche : droite", lesson:"arbres"},
+  {q:"Quel tri est simple pour une petite séquence presque ordonnée ?", a:"Le tri par insertion.", detail:"Il agrandit une zone triée en insérant chaque nouvel élément à sa place. Il est simple, mais son pire cas est quadratique.", code:"O(n²) au pire; très simple à parcourir à la main.", lesson:"tri"},
+  {q:"Que résume Big O ?", a:"La façon dont le coût grandit quand la taille n augmente.", detail:"O(1) est constant, O(n) linéaire et O(n²) quadratique. Décris temps et mémoire séparément; Big O n’est pas une durée en secondes.", code:"O(1) < O(log n) < O(n) < O(n²)", lesson:"complexite"}
+ ]
+}
+];

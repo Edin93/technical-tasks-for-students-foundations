@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cours de C expliqués avec syntaxe, exemples guidés, schémas et bonnes pratiques.">
+  <title>Cours de C | C·Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header"><a class="site-name" href="index.html">C·Lab</a></header>
+  <main class="lesson-layout">
+    <aside class="lesson-sidebar" aria-label="Sommaire des cours">
+      <div class="sidebar-title">Parcours d’apprentissage</div>
+      <input class="course-search" id="course-search" type="search" placeholder="Rechercher un cours…" aria-label="Rechercher un cours">
+      <ul class="lesson-list" id="lesson-list"></ul>
+    </aside>
+    <div class="lesson-main">
+      <article class="lesson-article" id="lesson-content" aria-live="polite">
+        <p>Chargement du cours…</p>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">C·Lab · Apprends une idée, teste-la, puis construis la suivante.</footer>
+  <script src="data/courses.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="data/guides.js"></script>
+  <script src="data/flowcharts.js"></script>
+  <script src="assets/lesson.js"></script>
+  <script type="module">
+    try {
+      var mermaidModule = await import('https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs');
+      var mermaid = mermaidModule.default;
+      mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: 'strict',
+        theme: 'base',
+        themeVariables: {
+          primaryColor: '#eef1ff',
+          primaryTextColor: '#172338',
+          primaryBorderColor: '#7183e8',
+          lineColor: '#66758f',
+          secondaryColor: '#eaf8ef',
+          tertiaryColor: '#fff7df',
+          fontFamily: 'Inter, system-ui, sans-serif',
+          fontSize: '15px'
+        },
+        flowchart: { htmlLabels: true, curve: 'linear', nodeSpacing: 42, rankSpacing: 48, padding: 18 }
+      });
+      await mermaid.run({ querySelector: '.course-flowchart' });
+      document.querySelectorAll('.course-flowchart').forEach(function (diagram) {
+        diagram.setAttribute('data-processed', 'true');
+      });
+    } catch (error) {
+      document.querySelectorAll('.flowchart-frame').forEach(function (frame) {
+        frame.classList.add('flowchart-fallback');
+      });
+    }
+  </script>
+</body>
+</html>
+
+

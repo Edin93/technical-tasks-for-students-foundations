@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Parcours les cahiers de défis en C par sujet et difficulté : bases, conditions, boucles et tableaux.">
+  <title>Parcourir les défis | C·Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header"><a class="site-name" href="index.html">C·Lab</a></header>
+  <main>
+    <section class="challenge-hero">
+      <div class="container challenge-hero-inner">
+        <p class="eyebrow">À toi de jouer</p>
+        <h1>Parcourir les défis C</h1>
+        <p>Choisis un cahier selon la notion que tu veux pratiquer. Chaque page propose un sommaire cliquable, des consignes progressives et une sortie attendue, sans code corrigé.</p>
+        <a class="button button-light" href="cours.html?module=gcc">Revoir les cours avant de commencer →</a>
+      </div>
+    </section>
+    <section class="section container challenge-catalog" aria-labelledby="catalog-title">
+      <div class="section-head">
+        <div><p class="eyebrow">Catalogue</p><h2 id="catalog-title">Quel cahier te convient ?</h2><p class="section-intro">Filtre par thème ou recherche un mot-clé. Ouvre ensuite le sommaire du cahier pour passer directement au défi choisi.</p></div>
+      </div>
+      <label class="challenge-search-label" for="challenge-search">Rechercher un sujet</label>
+      <input id="challenge-search" class="challenge-search" type="search" placeholder="Ex. boucles, caractères, tableaux…" autocomplete="off">
+      <div class="challenge-filters" role="group" aria-label="Filtrer les défis par thème">
+        <button type="button" class="challenge-filter" data-filter="all" aria-pressed="true">Tous les thèmes</button>
+        <button type="button" class="challenge-filter" data-filter="basics" aria-pressed="false">Bases C</button>
+        <button type="button" class="challenge-filter" data-filter="loops" aria-pressed="false">Boucles et conditions</button>
+        <button type="button" class="challenge-filter" data-filter="arrays" aria-pressed="false">Tableaux</button>
+      </div>
+      <p class="challenge-results" id="challenge-results" aria-live="polite">3 cahiers</p>
+      <div class="challenge-catalog-grid" id="challenge-catalog">
+        <article class="challenge-catalog-card" data-category="basics" data-search="bases variables conditions fonctions tableaux premiers programmes">
+          <div class="challenge-card-top"><span class="challenge-level level-start">Débuter</span><span class="challenge-count">11 défis</span></div>
+          <h3>Fondations du C</h3>
+          <p>Pratique les premières instructions, les variables, les conditions, les boucles, les tableaux et quelques fonctions.</p>
+          <div class="challenge-tags"><span>Variables</span><span>Conditions</span><span>Premiers tableaux</span></div>
+          <a class="button button-primary" href="defis-c-bases-1.html">Ouvrir le cahier →</a>
+        </article>
+        <article class="challenge-catalog-card" data-category="loops" data-search="boucles conditions break continue caracteres formes dessins for while do while">
+          <div class="challenge-card-top"><span class="challenge-level level-practice">Pratiquer</span><span class="challenge-count">27 défis</span></div>
+          <h3>Boucles, choix et formes</h3>
+          <p>Entraîne-toi à parcourir des valeurs, choisir une branche, interrompre un tour et construire des motifs avec des boucles imbriquées.</p>
+          <div class="challenge-tags"><span>for / while</span><span>break / continue</span><span>Motifs</span></div>
+          <a class="button button-primary" href="c-defis-boucles-conditions-formes-a-dessiner.html">Ouvrir le cahier →</a>
+        </article>
+        <article class="challenge-catalog-card" data-category="arrays" data-search="tableaux arrays int entier char caracteres 1d 2d 3d indexation boucles">
+          <div class="challenge-card-top"><span class="challenge-level level-build">Construire</span><span class="challenge-count">12 défis</span></div>
+          <h3>Tableaux 1D, 2D, 3D et caractères</h3>
+          <p>Affiche, filtre, arrête ou saute des valeurs, puis construis des tableaux d’entiers, des grilles et des chaînes C.</p>
+          <div class="challenge-tags"><span>Parcours</span><span>Indices</span><span>Chaînes C</span></div>
+          <a class="button button-primary" href="defis-tableaux.html">Ouvrir le cahier →</a>
+        </article>
+      </div>
+      <div class="challenge-empty" id="challenge-empty" hidden>Aucun cahier ne correspond à cette recherche. Essaie un terme plus général.</div>
+    </section>
+    <section class="section container challenge-method">
+      <div class="callout"><div><strong>Une façon simple de commencer</strong><p>Lis l’énoncé jusqu’au bout, repère les données et le résultat attendu, écris les étapes en français, puis transforme-les en C. Reviens au cours lié si une syntaxe te manque.</p></div><a class="button button-primary" href="cours.html?module=tableaux">Ouvrir le cours sur les tableaux →</a></div>
+    </section>
+  </main>
+  <footer class="site-footer">C·Lab · Un défi à la fois, une idée mieux comprise.</footer>
+  <script src="assets/site.js"></script>
+  <script src="assets/challenges.js"></script>
+</body>
+</html>

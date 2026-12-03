@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Révise le langage C avec des cartes mémoire interactives et de courtes explications.">
+  <title>Cartes mémoire C | C·Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header"><a class="site-name" href="index.html">C·Lab</a></header>
+  <main class="sheet-layout">
+    <aside class="sheet-sidebar" aria-label="Choisir une carte">
+      <h2>Je révise</h2>
+      <ul class="sheet-nav" id="sheet-categories"></ul>
+      <h2>Dans cette catégorie</h2>
+      <ul class="sheet-nav" id="sheet-topics"></ul>
+    </aside>
+    <section class="sheet-workspace" aria-live="polite">
+      <p class="eyebrow">Rappel actif</p>
+      <h1>Une carte à la fois</h1>
+      <p>Essaie de te rappeler la réponse avant de retourner la carte.</p>
+      <div id="flashcard-root"></div>
+    </section>
+  </main>
+  <footer class="site-footer">C·Lab · Un petit rappel aujourd’hui rend le prochain programme plus facile demain.</footer>
+  <script src="data/cards.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/cheats.js"></script>
+</body>
+</html>
+

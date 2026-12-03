@@ -1,41 +1,101 @@
 <!doctype html>
 <html lang="fr">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Accédez aux défis de programmation en C.">
-    <title>Défis de programmation</title>
-    <link rel="stylesheet" href="styles.css">
-  </head>
-  <body>
-    <header class="site-header">
-      <a class="site-name" href="index.html">Atelier de programmation</a>
-    </header>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Apprends le langage C avec des cours guidés, des cartes mémoire et des défis progressifs.">
+  <meta name="theme-color" content="#101d35">
+  <title>C·Lab — apprendre le C pas à pas</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header"><a class="site-name" href="index.html">C·Lab</a></header>
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <p class="eyebrow">Le C, pas à pas</p>
+          <h1>Comprendre le code.<br><em>Construire par soi-même.</em></h1>
+          <p class="hero-copy">Un atelier de programmation pour découvrir le C sans se perdre : des explications guidées, des cartes pour réviser et des défis pour passer à la pratique.</p>
+          <div class="button-row">
+            <a class="button button-primary" href="cours.html?module=gcc">Commencer le parcours <span aria-hidden="true">→</span></a>
+            <a class="button button-outline" href="defis.html">Voir les défis</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="code-window">
+            <div class="window-dots"><i></i><i></i><i></i></div>
+            <pre><span class="comment">// Une petite idée, étape par étape</span>
+<span class="keyword">int</span> etoiles = 3;
 
-    <main class="home">
-      <p class="eyebrow">Pages disponibles</p>
-      <h1>Défis de programmation</h1>
-      <p class="intro">Choisissez une page pour consulter les exercices.</p>
+<span class="keyword">for</span> (<span class="keyword">int</span> i = 0; i &lt; etoiles; i++) {
+    printf(<span class="accent">"★ "</span>);
+}
+printf(<span class="accent">"\nC'est parti !\n"</span>);</pre>
+          </div>
+          <span class="hero-sticker">3 façons d’apprendre ✨</span>
+        </div>
+      </div>
+    </section>
 
-      <a class="page-card" href="defis-c-bases-1.html">
-        <span class="card-icon" aria-hidden="true">C</span>
-        <span>
-          <strong>Défis C - Base 1</strong>
-          <small>Variables, conditions, boucles, tableaux et fonctions</small>
-        </span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
+    <section class="section container">
+      <div class="section-head">
+        <div><p class="eyebrow">Choisis ton rythme</p><h2>Trois espaces, un même objectif</h2><p class="section-intro">Lis une notion, rappelle-toi l’essentiel, puis entraîne-toi sans avoir la solution sous les yeux.</p></div>
+      </div>
+      <div class="card-grid">
+        <a class="path-card" href="cours.html?module=gcc"><span class="path-icon">01</span><h3>Cours guidés</h3><p>Syntaxe, idées clés, exemples commentés, bonnes pratiques et pièges à éviter.</p><span class="card-arrow">Explorer les cours →</span></a>
+        <a class="path-card" href="cheat-sheets.html"><span class="path-icon">✦</span><h3>Cartes mémoire</h3><p>Une question courte, une réponse à se rappeler et un bouton pour approfondir.</p><span class="card-arrow">Réviser avec les cartes →</span></a>
+        <a class="path-card" href="defis.html"><span class="path-icon">02</span><h3>Défis progressifs</h3><p>Des énoncés indépendants, des sorties attendues et les commandes pour compiler.</p><span class="card-arrow">Choisir un cahier →</span></a>
+      </div>
+    </section>
 
-       <a class="page-card" href="c-defis-boucles-conditions-formes-a-dessiner.html">
-        <span class="card-icon" aria-hidden="true">C</span>
-        <span>
-          <strong>Défis C - Base 2</strong>
-          <small>Variables, boucles, conditions, break et continue</small>
-        </span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
+    <section class="section container" id="parcours">
+      <div class="section-head"><div><p class="eyebrow">Le parcours C</p><h2>Apprends dans le bon ordre</h2><p class="section-intro">Commence par faire tourner un programme, puis avance vers la mémoire et les structures de données.</p></div></div>
+      <div class="topic-grid">
+        <a class="topic-link" href="cours.html?module=gcc">01 · GCC et compilation</a>
+        <a class="topic-link" href="cours.html?module=langage-c">02 · Le langage C</a>
+        <a class="topic-link" href="cours.html?module=variables">03 · Variables</a>
+        <a class="topic-link" href="cours.html?module=constantes">04 · Constantes</a>
+        <a class="topic-link" href="cours.html?module=types-tableaux">05 · Types et tableaux</a>
+        <a class="topic-link" href="cours.html?module=boucles">06 · Boucles</a>
+        <a class="topic-link" href="cours.html?module=conditions">07 · Conditions</a>
+        <a class="topic-link" href="cours.html?module=switch">08 · switch / case</a>
+        <a class="topic-link" href="cours.html?module=ruptures">09 · break et continue</a>
+        <a class="topic-link" href="cours.html?module=fonctions">10 · Fonctions</a>
+        <a class="topic-link" href="cours.html?module=pointeurs">11 · Pointeurs</a>
+        <a class="topic-link" href="cours.html?module=structures">12 · struct et typedef</a>
+        <a class="topic-link" href="cours.html?module=allocation">13 · Mémoire dynamique</a>
+        <a class="topic-link" href="cours.html?module=pointeurs-fonction">14 · Pointeurs de fonction</a>
+        <a class="topic-link" href="cours.html?module=variadiques">15 · Fonctions variadiques</a>
+        <a class="topic-link" href="cours.html?module=arguments">16 · argc et argv</a>
+        <a class="topic-link" href="cours.html?module=valgrind">17 · Mémoire et Valgrind</a>
+        <a class="topic-link" href="cours.html?module=gdb">18 · Déboguer avec GDB</a>
+        <a class="topic-link" href="cours.html?module=tableaux">19 · Tableaux 1D, 2D et 3D</a>
+        <a class="topic-link" href="cours.html?module=listes">20 · Listes chaînées</a>
+        <a class="topic-link" href="cours.html?module=hash-tables">21 · Tables de hachage</a>
+        <a class="topic-link" href="cours.html?module=arbres">22 · Arbres binaires</a>
+        <a class="topic-link" href="cours.html?module=tri">23 · Algorithmes de tri</a>
+        <a class="topic-link" href="cours.html?module=complexite">24 · Big O et complexité</a>
+      </div>
+    </section>
 
-      
-    </main>
-  </body>
+    <section class="section container" id="defis">
+      <div class="section-head"><div><p class="eyebrow">À toi de jouer</p><h2>Les cahiers de défis</h2><p class="section-intro">Les cours donnent d’autres exemples que les exercices : découvre la notion, puis tente le défi par toi-même.</p></div></div>
+      <div class="card-grid">
+        <a class="path-card" href="defis.html"><span class="path-icon">C1</span><h3>Parcourir les défis</h3><p>Choisis un cahier par thème et difficulté, puis ouvre son sommaire pour sélectionner un exercice.</p><span class="card-arrow">Explorer les cahiers →</span></a>
+        <a class="path-card" href="defis-tableaux.html"><span class="path-icon">[]</span><h3>Défis sur les tableaux</h3><p>Douze défis progressifs pour parcourir, filtrer et construire des tableaux 1D, 2D et 3D.</p><span class="card-arrow">Parcourir les défis →</span></a>
+        <div class="info-card"><p class="eyebrow">Petit conseil</p><h3>Avant de compiler</h3><p>Lis la sortie attendue, note les étapes en français, puis transforme-les en instructions C. Si ça coince, reviens au cours lié sans consulter un corrigé.</p></div>
+      </div>
+    </section>
+    <section class="section container">
+      <div class="callout"><div><strong>Tout fonctionne comme un site statique.</strong><p>Les pages sont des fichiers HTML, CSS et JavaScript : aucune base de données ni serveur applicatif à configurer.</p></div><a class="button button-primary" href="cheat-sheets.html">Réviser une notion →</a></div>
+    </section>
+  </main>
+  <footer class="site-footer">C·Lab · Un atelier libre pour apprendre le langage C.</footer>
+  <script src="assets/site.js"></script>
+</body>
 </html>
+
+
+
