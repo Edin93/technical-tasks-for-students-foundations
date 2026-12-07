@@ -274,7 +274,7 @@ window.COURSE_FLOWCHARTS = {
   "tableaux": { intro:"Les indices deviennent plus précis à chaque dimension; chaque boucle correspond à un axe.", diagrams:[
     {title:"1. Tableau 1D", caption:"Une boucle fait évoluer un seul indice et traite les cases de gauche à droite.", diagram:`flowchart TD
       A([i = 0]) --> B{i < longueur ?}
-      B -- Oui --> C[Traiter tableau[i]]
+      B -- Oui --> C["Traiter tableau[i]"]
       C --> D[i++]
       D --> B
       B -- Non --> E([Fin])`},
@@ -287,7 +287,7 @@ window.COURSE_FLOWCHARTS = {
     {title:"3. Tableau 3D", caption:"Chaque indice identifie un axe, par exemple bâtiment, étage et salle.", diagram:`flowchart TD
       A([Choisir bâtiment]) --> B[Choisir étage]
       B --> C[Choisir salle]
-      C --> D[Lire volume[bâtiment][étage][salle]]
+      C --> D["Lire volume[bâtiment][étage][salle]"]
       D --> E[Avancer un indice]`}
   ]},
   "listes": { intro:"Chaque représentation porte sur les liens nécessaires et les conditions d’arrêt du parcours.", diagrams:[
