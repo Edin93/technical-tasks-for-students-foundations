@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="20 défis progressifs en C pour pratiquer les types, les tableaux, les boucles et les algorithmes.">
+  <title>Défis C – Types, tableaux et boucles | C·Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-name" href="index.html">C·Lab</a>
+  </header>
+
+  <main class="exercise-page markdown-body" data-challenge-prefix="types-tableaux">
+    <a class="back-link" href="defis.html">← Tous les cahiers de défis</a>
+
+    <p class="eyebrow">Entraînement en C</p>
+    <h1>Défis C – Types, tableaux, boucles et algorithmes</h1>
+
+    <p>
+      20 exercices progressifs pour pratiquer les types <code>int</code> et
+      <code>char</code>, les tableaux à une, deux et trois dimensions,
+      les boucles, les conditions, <code>break</code>, <code>continue</code>
+      et l’affichage avec <code>printf</code>. Compatible avec GCC sous Ubuntu.
+    </p>
+
+    <nav aria-label="Sommaire des défis">
+      <h2>Sommaire</h2>
+      <ol class="challenge-index">
+        <li><a href="#defi-01">Défi 01 — Déclarer et afficher des variables</a></li>
+        <li><a href="#defi-02">Défi 02 — Parcourir un tableau d'entiers</a></li>
+        <li><a href="#defi-03">Défi 03 — Afficher un tableau de caractères</a></li>
+        <li><a href="#defi-04">Défi 04 — Parcourir un tableau à deux dimensions</a></li>
+        <li><a href="#defi-05">Défi 05 — Parcourir un tableau à trois dimensions</a></li>
+        <li><a href="#defi-06">Défi 06 — Afficher les nombres pairs avec for</a></li>
+        <li><a href="#defi-07">Défi 07 — Comparer while et do while</a></li>
+        <li><a href="#defi-08">Défi 08 — Dessiner un rectangle avec des boucles imbriquées</a></li>
+        <li><a href="#defi-09">Défi 09 — Arrêter une boucle avec break</a></li>
+        <li><a href="#defi-10">Défi 10 — Ignorer une valeur avec continue</a></li>
+        <li><a href="#defi-11">Défi 11 — Analyser les notes d'une classe</a></li>
+        <li><a href="#defi-12">Défi 12 — Calculer le total d'un inventaire en 3D</a></li>
+        <li><a href="#defi-13">Défi 13 — Jouer à FizzBuzz</a></li>
+        <li><a href="#defi-14">Défi 14 — Vérifier si un nombre est un palindrome</a></li>
+        <li><a href="#defi-15">Défi 15 — Afficher les nombres premiers de 2 à 20</a></li>
+        <li><a href="#defi-16">Défi 16 — Inverser les chiffres d'un entier</a></li>
+        <li><a href="#defi-17">Défi 17 — Calculer la somme des chiffres</a></li>
+        <li><a href="#defi-18">Défi 18 — Trouver le minimum et le maximum d'un tableau</a></li>
+        <li><a href="#defi-19">Défi 19 — Compter les voyelles d'une chaîne</a></li>
+        <li><a href="#defi-20">Défi 20 — Rechercher une valeur dans un tableau</a></li>
+      </ol>
+    </nav>
+
+    <!-- PARTIE 1 : TYPES ET TABLEAUX -->
+
+    <h2>1. Types de données et tableaux</h2>
+    <p>
+      Déclare des variables et manipule des tableaux à une, deux et trois dimensions.
+    </p>
+
+    <section class="exercise-card" id="defi-01">
+      <h2>Défi 01 — Déclarer et afficher des variables</h2>
+
+      <p>
+        Écris un programme autonome qui déclare un entier <code>age</code>
+        égal à 20 et un caractère <code>initiale</code> égal à 'A'.
+        Affiche l'âge avec le format <code>%d</code> et l'initiale avec
+        le format <code>%c</code>, chacun sur une ligne.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>defi-01.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-01.c -o defi-01</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./defi-01</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>Age : 20
+Initiale : A</code></pre>
+    </section>
+
+    <section class="exercise-card" id="defi-02">
+      <h2>Défi 02 — Parcourir un tableau d'entiers</h2>
+
+      <p>
+        Déclare le tableau
+        <code>int notes[5] = {12, 15, 8, 17, 14};</code>.
+        Parcours-le avec une boucle <code>for</code>, affiche chaque note
+        sur sa propre ligne, puis calcule et affiche la somme des cinq valeurs.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>defi-02.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-02.c -o defi-02</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./defi-02</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>12
+15
+8
+17
+14
+Somme : 66</code></pre>
+    </section>
+
+    <section class="exercise-card" id="defi-03">
+      <h2>Défi 03 — Afficher un tableau de caractères</h2>
+
+      <p>
+        Déclare un tableau de caractères contenant le mot <code>HELLO</code>.
+        Affiche d'abord le mot complet avec <code>%s</code>, puis affiche
+        chaque caractère séparément avec une boucle et le format <code>%c</code>.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>defi-03.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-03.c -o defi-03</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./defi-03</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>Mot : HELLO
+H
+E
+L
+L
+O</code></pre>
+    </section>
+
+    <section class="exercise-card" id="defi-04">
+      <h2>Défi 04 — Parcourir un tableau à deux dimensions</h2>
+
+      <p>
+        Déclare la matrice
+        <code>int matrice[2][3] = {{1, 2, 3}, {4, 5, 6}};</code>.
+        Parcours ses lignes et ses colonnes avec deux boucles imbriquées
+        et affiche les éléments sous forme de deux lignes.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>defi-04.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-04.c -o defi-04</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./defi-04</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>1 2 3
+4 5 6</code></pre>
+    </section>
+
+    <section class="exercise-card" id="defi-05">
+      <h2>Défi 05 — Parcourir un tableau à trois dimensions</h2>
+
+      <p>
+        Déclare le tableau suivant :
+      </p>
+
+      <pre><code>int volume[2][2][3] = {
+    {
+        {10, 20, 30},
+        {40, 50, 60}
+    },
+    {
+        {70, 80, 90},
+        {100, 110, 120}
+    }
+};</code></pre>
+
+      <p>
+        Parcours les trois dimensions avec trois boucles imbriquées.
+        Affiche chaque valeur avec les indices du bâtiment, de l'étage
+        et de la salle.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>defi-05.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-05.c -o defi-05</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./defi-05</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>Batiment 0, etage 0, salle 0 : 10
+Batiment 0, etage 0, salle 1 : 20
+Batiment 0, etage 0, salle 2 : 30
+Batiment 0, etage 1, salle 0 : 40
+Batiment 0, etage 1, salle 1 : 50
+Batiment 0, etage 1, salle 2 : 60
+Batiment 1, etage 0, salle 0 : 70
+Batiment 1, etage 0, salle 1 : 80
+Batiment 1, etage 0, salle 2 : 90
+Batiment 1, etage 1, salle 0 : 100
+Batiment 1, etage 1, salle 1 : 110
+Batiment 1, etage 1, salle 2 : 120</code></pre>
+    </section>
+
+    <!-- PARTIE 2 : BOUCLES -->
+
+    <h2>2. Les boucles et leur contrôle</h2>
+    <p>
+      Utilise <code>for</code>, <code>while</code>, <code>do while</code>,
+      les boucles imbriquées, <code>break</code> et <code>continue</code>.
+    </p>
+
+    <section class="exercise-card" id="defi-06">
+      <h2>Défi 06 — Afficher les nombres pairs avec for</h2>
+
+      <p>
+        Utilise une boucle <code>for</code> pour afficher tous les nombres
+        pairs de 0 à 20 inclus, sur une seule ligne et séparés par un espace.
+        Termine par un retour à la ligne.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>defi-06.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-06.c -o defi-06</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./defi-06</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>0 2 4 6 8 10 12 14 16 18 20</code></pre>
+    </section>
+
+    <section class="exercise-card" id="defi-07">
+      <h2>Défi 07 — Comparer while et do while</h2>
+
+      <p>
+        Dans un même programme, utilise d'abord une boucle <code>while</code>
+        pour afficher les nombres de 1 à 5 sur une ligne. Ensuite, utilise
+        une boucle <code>do while</code> pour afficher à nouveau les nombres
+        de 1 à 5 sur une deuxième ligne.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>defi-07.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-07.c -o defi-07</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./defi-07</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>while : 1 2 3 4 5
+do while : 1 2 3 4 5</code></pre>
+    </section>
+
+    <section class="exercise-card" id="defi-08">
+      <h2>Défi 08 — Dessiner un rectangle avec des boucles imbriquées</h2>
+
+      <p>
+        Affiche un rectangle plein de 4 lignes et 6 colonnes composé
+        du caractère <code>*</code>. Utilise une boucle extérieure
+        pour les lignes et une boucle intérieure pour les colonnes.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>defi-08.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-08.c -o defi-08</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./defi-08</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>******
+******
+******
+******</code></pre>
+    </section>
+
+    <section class="exercise-card" id="defi-09">
+      <h2>Défi 09 — Arrêter une boucle avec break</h2>
+
+      <p>
+        Parcours les entiers de 1 à 10 avec une boucle. Dès que la valeur
+        courante atteint 6, arrête immédiatement la boucle avec
+        <code>break</code>. Affiche chaque valeur rencontrée avant l'arrêt,
+        une par ligne.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>defi-09.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-09.c -o defi-09</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./defi-09</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>1
+2
+3
+4
+5</code></pre>
+    </section>
+
+    <section class="exercise-card" id="defi-10">
+      <h2>Défi 10 — Ignorer une valeur avec continue</h2>
+
+      <p>
+        Parcours les nombres de 1 à 10. Utilise <code>continue</code>
+        pour ne pas afficher le nombre 5. Affiche les autres nombres
+        sur une seule ligne, séparés par un espace.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>defi-10.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-10.c -o defi-10</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./defi-10</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>1 2 3 4 6 7 8 9 10</code></pre>
+    </section>
+
+    <!-- PARTIE 3 : ANALYSE DE TABLEAUX -->
+
+    <h2>3. Analyse de tableaux</h2>
+    <p>
+      Combine les tableaux et les boucles pour calculer des statistiques
+      et parcourir des données.
+    </p>
+
+    <section class="exercise-card" id="defi-11">
+      <h2>Défi 11 — Analyser les notes d'une classe</h2>
+
+      <p>
+        Déclare le tableau suivant :
+      </p>
+
+      <pre><code>int notes[8] = {12, 8, 15, 17, 6, 14, 19, 10};</code></pre>
+
+      <p>Écris un programme qui :</p>
+      <ol>
+        <li>Parcourt le tableau.</li>
+        <li>Calcule la somme des notes.</li>
+        <li>Calcule la moyenne.</li>
+        <li>Compte les notes supérieures ou égales à 10.</li>
+        <li>Affiche ces trois résultats.</li>
+      </ol>
+
+      <p>
+        La moyenne doit être affichée avec deux chiffres après la virgule.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>defi-11.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-11.c -o defi-11</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./defi-11</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>Somme : 101
+Moyenne : 12.62
+Notes superieures ou egales a 10 : 6</code></pre>
+    </section>
+
+    <section class="exercise-card" id="defi-12">
+      <h2>Défi 12 — Calculer le total d'un inventaire en 3D</h2>
+
+      <p>
+        Déclare le tableau suivant :
+      </p>
+
+      <pre><code>int stock[2][2][3] = {
+    {
+        {5, 0, 8},
+        {3, 7, 2}
+    },
+    {
+        {0, 4, 9},
+        {6, 1, 5}
+    }
+};</code></pre>
+
+      <p>
+        Utilise trois boucles imbriquées pour calculer la quantité totale
+        d'objets dans les six salles des deux bâtiments réunis.
+        Affiche ensuite le total.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>defi-12.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-12.c -o defi-12</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./defi-12</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>Stock total : 50</code></pre>
+    </section>
+
+    <!-- PARTIE 4 : ALGORITHMES -->
+
+    <h2>4. Petits algorithmes</h2>
+    <p>
+      Résous des problèmes classiques avec des conditions, des boucles,
+      des tableaux et <code>printf</code>.
+    </p>
+
+    <section class="exercise-card" id="defi-13">
+      <h2>Défi 13 — Jouer à FizzBuzz</h2>
+
+      <p>
+        Parcours les nombres de 1 à 15 inclus. Affiche <code>Fizz</code>
+        si le nombre est divisible par 3, <code>Buzz</code> s'il est
+        divisible par 5, et <code>FizzBuzz</code> s'il est divisible
+        à la fois par 3 et par 5. Pour les autres nombres, affiche
+        le nombre lui-même. Mets le cas FizzBuzz en premier afin que
+        la condition ne soit pas masquée par les tests séparés.
+        Affiche un résultat par ligne.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>defi-13.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-13.c -o defi-13</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./defi-13</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>1
+2
+Fizz
+4
+Buzz
+Fizz
+7
+8
+Fizz
+Buzz
+11
+Fizz
+13
+14
+FizzBuzz</code></pre>
+    </section>
+
+    <section class="exercise-card" id="defi-14">
+      <h2>Défi 14 — Vérifier si un nombre est un palindrome</h2>
+
+      <p>
+        Déclare l'entier <code>12321</code>. Détermine si ce nombre
+        se lit de la même façon de gauche à droite et de droite à gauche
+        en reconstruisant son inverse avec une boucle <code>while</code>.
+        Compare le nombre initial avec son inverse et affiche le message
+        correspondant.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>defi-14.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-14.c -o defi-14</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./defi-14</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>12321 est un palindrome.</code></pre>
+    </section>
+
+    <section class="exercise-card" id="defi-15">
+      <h2>Défi 15 — Afficher les nombres premiers de 2 à 20</h2>
+
+      <p>
+        Affiche tous les nombres premiers compris entre 2 et 20 inclus.
+        Un nombre est premier s'il possède exactement deux diviseurs
+        positifs : 1 et lui-même. Utilise des boucles et des conditions
+        pour tester les diviseurs de chaque nombre.
+        Affiche les nombres premiers sur une seule ligne, séparés par un espace.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>defi-15.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-15.c -o defi-15</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./defi-15</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>2 3 5 7 11 13 17 19</code></pre>
+    </section>
+
+    <section class="exercise-card" id="defi-16">
+      <h2>Défi 16 — Inverser les chiffres d'un entier</h2>
+
+      <p>
+        Déclare l'entier <code>4827</code>. Utilise une boucle
+        <code>while</code>, l'opérateur <code>%</code> et la division
+        entière pour construire et afficher le nombre dont les chiffres
+        sont dans l'ordre inverse.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>defi-16.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-16.c -o defi-16</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./defi-16</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>Nombre : 4827
+Inverse : 7284</code></pre>
+    </section>
+
+    <section class="exercise-card" id="defi-17">
+      <h2>Défi 17 — Calculer la somme des chiffres</h2>
+
+      <p>
+        Déclare l'entier <code>5832</code>. Parcours ses chiffres avec
+        une boucle <code>while</code> et calcule leur somme.
+        Affiche le nombre initial et la somme obtenue.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>defi-17.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-17.c -o defi-17</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./defi-17</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>Nombre : 5832
+Somme des chiffres : 18</code></pre>
+    </section>
+
+    <section class="exercise-card" id="defi-18">
+      <h2>Défi 18 — Trouver le minimum et le maximum d'un tableau</h2>
+
+      <p>
+        Déclare le tableau suivant :
+      </p>
+
+      <pre><code>int valeurs[7] = {14, 3, 27, 8, 19, 2, 11};</code></pre>
+
+      <p>
+        Parcours le tableau pour déterminer la plus petite et la plus
+        grande valeur. Affiche ensuite le minimum et le maximum.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>defi-18.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-18.c -o defi-18</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./defi-18</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>Minimum : 2
+Maximum : 27</code></pre>
+    </section>
+
+    <section class="exercise-card" id="defi-19">
+      <h2>Défi 19 — Compter les voyelles d'une chaîne</h2>
+
+      <p>
+        Déclare la chaîne <code>"programmation en C"</code>.
+        Parcours ses caractères et compte les voyelles <code>a</code>,
+        <code>e</code>, <code>i</code>, <code>o</code>, <code>u</code>
+        et <code>y</code>, sans distinguer majuscules et minuscules.
+        Affiche le nombre total de voyelles.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>defi-19.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-19.c -o defi-19</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./defi-19</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>Nombre de voyelles : 6</code></pre>
+    </section>
+
+    <section class="exercise-card" id="defi-20">
+      <h2>Défi 20 — Rechercher une valeur dans un tableau</h2>
+
+      <p>
+        Déclare le tableau suivant :
+      </p>
+
+      <pre><code>int nombres[8] = {4, 9, 2, 15, 7, 11, 6, 3};</code></pre>
+
+      <p>
+        Recherche la valeur <code>15</code> avec une boucle.
+        Dès qu'elle est trouvée, mémorise sa position et arrête le parcours
+        avec <code>break</code>. Les indices commencent à 0.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>defi-20.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 defi-20.c -o defi-20</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./defi-20</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>Valeur 15 trouvee a l'indice 3</code></pre>
+    </section>
+
+    <footer class="exercise-footer">
+      <p><strong>C·Lab</strong> · Apprends une idée, teste-la, puis construis la suivante.</p>
+      <a href="index.html">Retour à l'accueil</a>
+    </footer>
+  </main>
+
+  <script src="assets/site.js"></script>
+  <script src="assets/challenge-pages.js"></script>
+</body>
+</html>
