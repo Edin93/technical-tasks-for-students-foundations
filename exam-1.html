@@ -1,0 +1,1252 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Examen pratique en C : types, tableaux, boucles et affichage avec printf.">
+  <title>Examen C - Types, tableaux et boucles | C·Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <style>
+    .exam-page {
+      max-width: 1050px;
+      margin: 35px auto;
+      padding: 0 22px 60px;
+    }
+
+    .exam-intro {
+      margin-bottom: 25px;
+    }
+
+    .exam-monitor {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 16px;
+      margin: 20px 0;
+      background: #172338;
+      color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, .15);
+    }
+
+    .exam-stat {
+      text-align: center;
+      padding: 8px;
+    }
+
+    .exam-stat h2 {
+      margin: 0 0 7px;
+      font-size: .85rem;
+      font-weight: 600;
+      color: #cbd6f3;
+    }
+
+    .exam-stat strong {
+      display: block;
+      font-size: 1.5rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .exam-stat.warning strong {
+      color: #ffb86b;
+    }
+
+    .exam-start {
+      padding: 25px;
+      margin: 25px 0;
+      border: 1px solid #dce2ed;
+      border-radius: 14px;
+      background: var(--card, #fff);
+      text-align: center;
+    }
+
+    .exam-start h2 {
+      margin-top: 0;
+    }
+
+    .exam-start button {
+      border: 0;
+      border-radius: 8px;
+      padding: 13px 25px;
+      background: #5268d8;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .exam-start button:hover {
+      background: #3e50b7;
+    }
+
+    .exam-start button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .exam-warning {
+      padding: 14px;
+      margin: 15px 0;
+      border-radius: 9px;
+      background: #fff7df;
+      border-left: 4px solid #e4b54e;
+      text-align: left;
+    }
+
+    .exam-locked {
+      display: none;
+    }
+
+    .exam-locked.unlocked {
+      display: block;
+    }
+
+    .exam-status {
+      margin-top: 12px;
+      font-size: .9rem;
+      color: #cbd6f3;
+    }
+
+    .exercise-card {
+      margin: 28px 0;
+      padding: 22px;
+      border: 1px solid var(--border, #dce2ed);
+      border-radius: 14px;
+      background: var(--card, #fff);
+      box-shadow: 0 3px 12px rgba(20, 35, 60, .05);
+    }
+
+    .exercise-card h2 {
+      margin-top: 0;
+    }
+
+    .exercise-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .exercise-tag {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 20px;
+      background: #eef1ff;
+      color: #394b9b;
+      font-size: .82rem;
+      font-weight: 600;
+    }
+
+    .exercise-card pre {
+      overflow-x: auto;
+      padding: 14px;
+      background: #172338;
+      color: #e8efff;
+      border-radius: 9px;
+      line-height: 1.6;
+    }
+
+    .exercise-card code {
+      font-family: Consolas, Monaco, monospace;
+    }
+
+    .exam-footer {
+      text-align: center;
+      padding: 25px 0;
+      border-top: 1px solid #dce2ed;
+      margin-top: 45px;
+    }
+
+    @media (max-width: 650px) {
+      .exam-monitor {
+        grid-template-columns: 1fr;
+        gap: 3px;
+      }
+
+      .exam-stat {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 5px 8px;
+      }
+
+      .exam-stat h2 {
+        margin: 0;
+      }
+
+      .exam-stat strong {
+        font-size: 1.2rem;
+      }
+
+      .exam-page {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .exercise-card {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <a class="site-name" href="index.html">C·Lab</a>
+</header>
+
+<main class="exercise-page markdown-body exam-page">
+
+  <a class="back-link" href="defis.html">← Tous les cahiers de défis</a>
+
+  <p class="eyebrow">Évaluation pratique · Langage C</p>
+
+  <h1>Examen C — Types, tableaux et boucles</h1>
+
+  <p>
+    Cet examen comporte 15 exercices progressifs pour évaluer ta maîtrise
+    des types de données, des tableaux à une, deux et trois dimensions,
+    des boucles et de l'affichage avec <code>printf</code>.
+  </p>
+
+  <p>
+    Les exercices commencent par des manipulations simples et deviennent
+    progressivement plus difficiles.
+  </p>
+
+  <!-- CHRONOMETRE ET SURVEILLANCE -->
+
+  <section class="exam-monitor" aria-label="Suivi de l'examen">
+
+    <div class="exam-stat">
+      <h2>Chronomètre</h2>
+      <strong id="exam-timer">00:00:00</strong>
+    </div>
+
+    <div class="exam-stat">
+      <h2>Nombre de sorties</h2>
+      <strong id="leave-count">0</strong>
+    </div>
+
+    <div class="exam-stat" id="outside-stat">
+      <h2>Temps hors examen</h2>
+      <strong id="outside-time">00:00:00</strong>
+    </div>
+
+  </section>
+
+  <!-- ECRAN DE DEPART -->
+
+  <section class="exam-start" id="exam-start">
+
+    <h2>Avant de commencer</h2>
+
+    <p>
+      Les exercices seront accessibles uniquement après le lancement
+      du chronomètre.
+    </p>
+
+    <div class="exam-warning">
+      <strong>Attention :</strong>
+      <ul>
+        <li>Le chronomètre démarre dès que tu cliques sur le bouton.</li>
+        <li>Le nombre de sorties de la page est comptabilisé.</li>
+        <li>Le temps passé hors de la page est également mesuré.</li>
+        <li>Les compteurs sont affichés en haut de la page.</li>
+        <li>Ne ferme pas cette page pendant l'examen.</li>
+      </ul>
+    </div>
+
+    <button type="button" id="start-exam">
+      Commencer l'examen
+    </button>
+
+    <p class="exam-status" id="exam-status">
+      <strong>Statut :</strong> examen non commencé.
+    </p>
+
+  </section>
+
+  <!-- CONTENU VERROUILLE JUSQU'AU DEMARRAGE -->
+
+  <div id="exam-content" class="exam-locked" inert>
+
+    <nav aria-label="Sommaire des exercices">
+      <h2>Sommaire des exercices</h2>
+
+      <ol class="challenge-index">
+        <li><a href="#defi-01">Exercice 01 — Afficher des variables</a></li>
+        <li><a href="#defi-02">Exercice 02 — Afficher un caractère et une chaîne</a></li>
+        <li><a href="#defi-03">Exercice 03 — Compter avec for</a></li>
+        <li><a href="#defi-04">Exercice 04 — Compter avec while</a></li>
+        <li><a href="#defi-05">Exercice 05 — Afficher un tableau</a></li>
+        <li><a href="#defi-06">Exercice 06 — Calculer une somme</a></li>
+        <li><a href="#defi-07">Exercice 07 — Utiliser do while</a></li>
+        <li><a href="#defi-08">Exercice 08 — Utiliser break</a></li>
+        <li><a href="#defi-09">Exercice 09 — Utiliser continue</a></li>
+        <li><a href="#defi-10">Exercice 10 — Dessiner un rectangle</a></li>
+        <li><a href="#defi-11">Exercice 11 — Parcourir un tableau 2D</a></li>
+        <li><a href="#defi-12">Exercice 12 — Calculer les sommes d'un tableau 2D</a></li>
+        <li><a href="#defi-13">Exercice 13 — Parcourir un tableau 3D</a></li>
+        <li><a href="#defi-14">Exercice 14 — Analyser un inventaire 3D</a></li>
+        <li><a href="#defi-15">Exercice 15 — Analyse complète de données</a></li>
+      </ol>
+    </nav>
+
+    <!-- EXERCICE 01 -->
+
+    <section class="exercise-card" id="defi-01">
+      <h2>Exercice 01 — Afficher des variables</h2>
+
+      <div class="exercise-meta">
+        <span class="exercise-tag">Basique</span>
+        <span class="exercise-tag">int</span>
+        <span class="exercise-tag">printf</span>
+      </div>
+
+      <p>
+        Écris un programme C qui déclare deux variables entières :
+        <code>age</code> et <code>annee</code>.
+      </p>
+
+      <p>Attribue les valeurs suivantes :</p>
+
+      <pre><code>age = 20
+annee = 2026</code></pre>
+
+      <p>
+        Affiche ensuite les deux variables avec <code>printf</code>,
+        chacune sur une ligne différente.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>examen-01.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 examen-01.c -o examen-01</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./examen-01</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>Age : 20
+Annee : 2026</code></pre>
+    </section>
+
+    <!-- EXERCICE 02 -->
+
+    <section class="exercise-card" id="defi-02">
+      <h2>Exercice 02 — Afficher un caractère et une chaîne</h2>
+
+      <div class="exercise-meta">
+        <span class="exercise-tag">Basique</span>
+        <span class="exercise-tag">char</span>
+        <span class="exercise-tag">Array of char</span>
+        <span class="exercise-tag">printf</span>
+      </div>
+
+      <p>
+        Déclare une variable de type <code>char</code> appelée
+        <code>initiale</code> et donne-lui la valeur <code>'M'</code>.
+      </p>
+
+      <p>
+        Déclare ensuite un tableau de caractères appelé
+        <code>prenom</code> contenant la chaîne <code>"Maya"</code>.
+      </p>
+
+      <p>
+        Affiche l'initiale avec <code>%c</code> et le prénom avec
+        <code>%s</code>. Chaque information doit apparaître sur une
+        ligne différente.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>examen-02.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 examen-02.c -o examen-02</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./examen-02</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>Initiale : M
+Prenom : Maya</code></pre>
+    </section>
+
+    <!-- EXERCICE 03 -->
+
+    <section class="exercise-card" id="defi-03">
+      <h2>Exercice 03 — Compter avec for</h2>
+
+      <div class="exercise-meta">
+        <span class="exercise-tag">Basique</span>
+        <span class="exercise-tag">for</span>
+        <span class="exercise-tag">printf</span>
+      </div>
+
+      <p>
+        Écris un programme qui affiche les entiers de 1 à 10 dans
+        l'ordre croissant.
+      </p>
+
+      <p>
+        Utilise obligatoirement une boucle <code>for</code>.
+        Affiche chaque nombre sur une ligne différente.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>examen-03.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 examen-03.c -o examen-03</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./examen-03</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>1
+2
+3
+4
+5
+6
+7
+8
+9
+10</code></pre>
+    </section>
+
+    <!-- EXERCICE 04 -->
+
+    <section class="exercise-card" id="defi-04">
+      <h2>Exercice 04 — Compter avec while</h2>
+
+      <div class="exercise-meta">
+        <span class="exercise-tag">Basique</span>
+        <span class="exercise-tag">while</span>
+        <span class="exercise-tag">printf</span>
+      </div>
+
+      <p>
+        Écris un programme qui affiche les nombres pairs de 2 à 12
+        inclus.
+      </p>
+
+      <p>
+        Utilise une boucle <code>while</code>. Affiche les nombres
+        sur une seule ligne, séparés par un espace.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>examen-04.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 examen-04.c -o examen-04</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./examen-04</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>2 4 6 8 10 12</code></pre>
+    </section>
+
+    <!-- EXERCICE 05 -->
+
+    <section class="exercise-card" id="defi-05">
+      <h2>Exercice 05 — Afficher un tableau</h2>
+
+      <div class="exercise-meta">
+        <span class="exercise-tag">Facile</span>
+        <span class="exercise-tag">Array of int</span>
+        <span class="exercise-tag">for</span>
+      </div>
+
+      <p>
+        Déclare le tableau d'entiers suivant :
+      </p>
+
+      <pre><code>int nombres[5] = {12, 7, 25, 4, 18};</code></pre>
+
+      <p>
+        Parcours le tableau avec une boucle <code>for</code> et
+        affiche tous ses éléments sur une seule ligne, séparés
+        par un espace.
+      </p>
+
+      <p>
+        Tu dois utiliser une boucle pour accéder aux éléments
+        du tableau. N'affiche pas les valeurs une par une.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>examen-05.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 examen-05.c -o examen-05</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./examen-05</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>12 7 25 4 18</code></pre>
+    </section>
+
+    <!-- EXERCICE 06 -->
+
+    <section class="exercise-card" id="defi-06">
+      <h2>Exercice 06 — Calculer une somme</h2>
+
+      <div class="exercise-meta">
+        <span class="exercise-tag">Facile</span>
+        <span class="exercise-tag">Array of int</span>
+        <span class="exercise-tag">for</span>
+      </div>
+
+      <p>
+        Déclare le tableau suivant :
+      </p>
+
+      <pre><code>int valeurs[6] = {3, 8, 2, 10, 5, 7};</code></pre>
+
+      <p>Écris un programme qui :</p>
+
+      <ol>
+        <li>Parcourt le tableau avec une boucle.</li>
+        <li>Calcule la somme de tous les éléments.</li>
+        <li>Affiche la somme finale avec <code>printf</code>.</li>
+      </ol>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>examen-06.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 examen-06.c -o examen-06</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./examen-06</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>Somme : 35</code></pre>
+    </section>
+
+    <!-- EXERCICE 07 -->
+
+    <section class="exercise-card" id="defi-07">
+      <h2>Exercice 07 — Utiliser do while</h2>
+
+      <div class="exercise-meta">
+        <span class="exercise-tag">Facile</span>
+        <span class="exercise-tag">do while</span>
+        <span class="exercise-tag">printf</span>
+      </div>
+
+      <p>
+        Écris un programme qui affiche les nombres de 5 à 1
+        dans l'ordre décroissant.
+      </p>
+
+      <p>
+        Tu dois utiliser une boucle <code>do while</code>.
+        Chaque nombre doit être affiché sur une ligne différente.
+      </p>
+
+      <p>
+        Après l'affichage de 1, la boucle doit s'arrêter.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>examen-07.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -std=gnu89 examen-07.c -o examen-07</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./examen-07</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>5
+4
+3
+2
+1</code></pre>
+    </section>
+
+    <!-- EXERCICE 08 -->
+
+    <section class="exercise-card" id="defi-08">
+      <h2>Exercice 08 — Utiliser break</h2>
+
+      <div class="exercise-meta">
+        <span class="exercise-tag">Facile</span>
+        <span class="exercise-tag">for</span>
+        <span class="exercise-tag">break</span>
+      </div>
+
+      <p>
+        Écris un programme qui parcourt les nombres de 1 à 10
+        avec une boucle <code>for</code>.
+      </p>
+
+      <p>
+        Lorsque le programme atteint le nombre 6, il doit arrêter
+        immédiatement la boucle avec l'instruction <code>break</code>.
+      </p>
+
+      <p>
+        Affiche uniquement les nombres rencontrés avant l'arrêt,
+        chacun sur une ligne différente.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>examen-08.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 examen-08.c -o examen-08</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./examen-08</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>1
+2
+3
+4
+5</code></pre>
+    </section>
+
+    <!-- EXERCICE 09 -->
+
+    <section class="exercise-card" id="defi-09">
+      <h2>Exercice 09 — Utiliser continue</h2>
+
+      <div class="exercise-meta">
+        <span class="exercise-tag">Facile</span>
+        <span class="exercise-tag">for</span>
+        <span class="exercise-tag">continue</span>
+      </div>
+
+      <p>
+        Écris un programme qui parcourt les entiers de 1 à 10.
+      </p>
+
+      <p>
+        Le programme doit ignorer les nombres 3 et 7 en utilisant
+        l'instruction <code>continue</code>.
+      </p>
+
+      <p>
+        Tous les autres nombres doivent être affichés sur une seule
+        ligne, séparés par un espace.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>examen-09.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 examen-09.c -o examen-09</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./examen-09</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>1 2 4 5 6 8 9 10</code></pre>
+    </section>
+
+    <!-- EXERCICE 10 -->
+
+    <section class="exercise-card" id="defi-10">
+      <h2>Exercice 10 — Dessiner un rectangle</h2>
+
+      <div class="exercise-meta">
+        <span class="exercise-tag">Facile</span>
+        <span class="exercise-tag">Boucles imbriquées</span>
+        <span class="exercise-tag">printf</span>
+      </div>
+
+      <p>
+        Dessine un rectangle plein de 5 colonnes et de 4 lignes
+        avec le caractère <code>*</code>.
+      </p>
+
+      <p>
+        Utilise deux boucles <code>for</code> imbriquées :
+      </p>
+
+      <ul>
+        <li>La première boucle contrôle les lignes.</li>
+        <li>La deuxième boucle contrôle les colonnes.</li>
+      </ul>
+
+      <p>
+        Chaque ligne doit contenir exactement cinq étoiles.
+        Utilise <code>printf</code> pour afficher les étoiles
+        et passer à la ligne après chaque rangée.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>examen-10.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 examen-10.c -o examen-10</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./examen-10</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>*****
+*****
+*****
+*****</code></pre>
+    </section>
+
+    <!-- EXERCICE 11 -->
+
+    <section class="exercise-card" id="defi-11">
+      <h2>Exercice 11 — Parcourir un tableau 2D</h2>
+
+      <div class="exercise-meta">
+        <span class="exercise-tag">Moyenne</span>
+        <span class="exercise-tag">Array of arrays of int</span>
+        <span class="exercise-tag">Boucles imbriquées</span>
+      </div>
+
+      <p>
+        Déclare le tableau à deux dimensions suivant :
+      </p>
+
+      <pre><code>int matrice[3][3] = {
+    {1, 2, 3},
+    {4, 5, 6},
+    {7, 8, 9}
+};</code></pre>
+
+      <p>
+        Écris un programme qui parcourt toute la matrice avec
+        deux boucles imbriquées.
+      </p>
+
+      <p>
+        Affiche les éléments ligne par ligne. Les éléments d'une
+        même ligne doivent être séparés par un espace.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>examen-11.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 examen-11.c -o examen-11</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./examen-11</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>1 2 3
+4 5 6
+7 8 9</code></pre>
+    </section>
+
+    <!-- EXERCICE 12 -->
+
+    <section class="exercise-card" id="defi-12">
+      <h2>Exercice 12 — Calculer les sommes d'un tableau 2D</h2>
+
+      <div class="exercise-meta">
+        <span class="exercise-tag">Moyenne</span>
+        <span class="exercise-tag">Tableau 2D</span>
+        <span class="exercise-tag">Boucles imbriquées</span>
+      </div>
+
+      <p>
+        Déclare la matrice suivante :
+      </p>
+
+      <pre><code>int notes[3][4] = {
+    {10, 12, 14, 16},
+    {8, 9, 11, 12},
+    {15, 13, 17, 10}
+};</code></pre>
+
+      <p>
+        Chaque ligne représente les notes d'un étudiant.
+        Écris un programme qui :
+      </p>
+
+      <ol>
+        <li>Parcourt toutes les valeurs de la matrice.</li>
+        <li>Calcule la somme des notes de chaque étudiant.</li>
+        <li>Affiche la somme de chaque ligne.</li>
+        <li>Calcule et affiche la somme totale des notes.</li>
+      </ol>
+
+      <p>
+        Utilise deux boucles imbriquées pour parcourir le tableau.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>examen-12.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 examen-12.c -o examen-12</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./examen-12</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>Somme etudiant 1 : 52
+Somme etudiant 2 : 40
+Somme etudiant 3 : 55
+Somme totale : 147</code></pre>
+    </section>
+
+    <!-- EXERCICE 13 -->
+
+    <section class="exercise-card" id="defi-13">
+      <h2>Exercice 13 — Parcourir un tableau 3D</h2>
+
+      <div class="exercise-meta">
+        <span class="exercise-tag">Moyenne</span>
+        <span class="exercise-tag">Array of arrays of arrays of int</span>
+        <span class="exercise-tag">Boucles imbriquées</span>
+      </div>
+
+      <p>
+        Déclare le tableau à trois dimensions suivant :
+      </p>
+
+      <pre><code>int stock[2][2][3] = {
+    {
+        {1, 2, 3},
+        {4, 5, 6}
+    },
+    {
+        {7, 8, 9},
+        {10, 11, 12}
+    }
+};</code></pre>
+
+      <p>
+        Le tableau représente deux magasins, chacun contenant
+        deux rayons, avec trois produits par rayon.
+      </p>
+
+      <p>Écris un programme qui :</p>
+
+      <ol>
+        <li>Parcourt les deux magasins.</li>
+        <li>Parcourt les deux rayons de chaque magasin.</li>
+        <li>Affiche les trois valeurs de chaque rayon.</li>
+      </ol>
+
+      <p>
+        Utilise trois boucles imbriquées pour parcourir le tableau.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>examen-13.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 examen-13.c -o examen-13</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./examen-13</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>Magasin 1
+1 2 3
+4 5 6
+
+Magasin 2
+7 8 9
+10 11 12</code></pre>
+    </section>
+
+    <!-- EXERCICE 14 -->
+
+    <section class="exercise-card" id="defi-14">
+      <h2>Exercice 14 — Analyser un inventaire 3D</h2>
+
+      <div class="exercise-meta">
+        <span class="exercise-tag">Moyenne</span>
+        <span class="exercise-tag">Tableau 3D</span>
+        <span class="exercise-tag">Boucles imbriquées</span>
+        <span class="exercise-tag">Calculs</span>
+      </div>
+
+      <p>
+        Une entreprise possède deux magasins. Chaque magasin possède
+        trois rayons et chaque rayon contient quatre produits.
+      </p>
+
+      <p>Les quantités sont enregistrées dans le tableau suivant :</p>
+
+      <pre><code>int stock[2][3][4] = {
+    {
+        {5, 3, 8, 2},
+        {4, 6, 1, 7},
+        {9, 2, 3, 5}
+    },
+    {
+        {6, 4, 2, 8},
+        {3, 7, 5, 1},
+        {4, 6, 8, 2}
+    }
+};</code></pre>
+
+      <p>Écris un programme qui :</p>
+
+      <ol>
+        <li>Parcourt toutes les quantités du tableau.</li>
+        <li>Calcule le stock total des deux magasins.</li>
+        <li>Calcule le stock total de chaque magasin.</li>
+        <li>Affiche le résultat pour chaque magasin.</li>
+        <li>Affiche le stock total de l'entreprise.</li>
+      </ol>
+
+      <p>
+        Tu dois utiliser trois boucles imbriquées pour parcourir
+        le tableau.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>examen-14.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 examen-14.c -o examen-14</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./examen-14</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>Stock magasin 1 : 55
+Stock magasin 2 : 56
+Stock total : 111</code></pre>
+    </section>
+
+    <!-- EXERCICE 15 -->
+
+    <section class="exercise-card" id="defi-15">
+      <h2>Exercice 15 — Analyse complète de données</h2>
+
+      <div class="exercise-meta">
+        <span class="exercise-tag">Moyenne</span>
+        <span class="exercise-tag">Tableau 2D</span>
+        <span class="exercise-tag">Tableau de caractères</span>
+        <span class="exercise-tag">Boucles</span>
+        <span class="exercise-tag">break et continue</span>
+      </div>
+
+      <p>
+        Un établissement souhaite analyser les résultats de trois
+        étudiants dans quatre matières.
+      </p>
+
+      <p>Les notes sont stockées dans la matrice suivante :</p>
+
+      <pre><code>int notes[3][4] = {
+    {12, 8, 15, 10},
+    {7, 14, 9, 16},
+    {18, 11, 13, 6}
+};</code></pre>
+
+      <p>
+        Les prénoms des étudiants sont stockés dans un tableau
+        de chaînes :
+      </p>
+
+      <pre><code>char noms[3][10] = {
+    "Ali",
+    "Sara",
+    "Adam"
+};</code></pre>
+
+      <p>Écris un programme qui réalise les opérations suivantes :</p>
+
+      <ol>
+        <li>
+          Parcourt les étudiants et affiche leur prénom avec
+          <code>printf</code>.
+        </li>
+        <li>
+          Affiche les quatre notes de chaque étudiant.
+        </li>
+        <li>
+          Calcule la somme des notes de chaque étudiant.
+        </li>
+        <li>
+          Affiche la somme des notes de chaque étudiant.
+        </li>
+        <li>
+          Calcule la somme totale des notes des trois étudiants.
+        </li>
+        <li>
+          Compte le nombre de notes supérieures ou égales à 10.
+        </li>
+        <li>
+          Utilise <code>continue</code> pour ignorer les notes
+          inférieures à 10 pendant le comptage.
+        </li>
+        <li>
+          Utilise <code>break</code> pour arrêter le parcours
+          dès que la valeur 18 est rencontrée.
+        </li>
+      </ol>
+
+      <p>
+        Le résultat final doit afficher les sommes par étudiant,
+        puis la somme totale et le nombre de notes supérieures
+        ou égales à 10 rencontrées avant l'arrêt.
+      </p>
+
+      <p><strong>Fichier :</strong></p>
+      <p><code>examen-15.c</code></p>
+
+      <p><strong>Compilation :</strong></p>
+      <pre><code>gcc -Wall -Werror -pedantic -Wextra -std=gnu89 examen-15.c -o examen-15</code></pre>
+
+      <p><strong>Exécution :</strong></p>
+      <pre><code>./examen-15</code></pre>
+
+      <h3>Sortie attendue</h3>
+      <pre><code>Etudiant : Ali
+Somme : 45
+
+Etudiant : Sara
+Somme : 46
+
+Etudiant : Adam
+Somme : 48
+
+Somme totale : 139
+Notes superieures ou egales a 10 avant 18 : 6</code></pre>
+    </section>
+
+  </div>
+
+  <footer class="exam-footer">
+    <p>
+      <strong>C·Lab</strong> · Évaluation pratique en langage C.
+    </p>
+    <a href="index.html">Retour à l'accueil</a>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var startButton = document.getElementById("start-exam");
+  var startPanel = document.getElementById("exam-start");
+  var examContent = document.getElementById("exam-content");
+
+  var timerDisplay = document.getElementById("exam-timer");
+  var leaveDisplay = document.getElementById("leave-count");
+  var outsideDisplay = document.getElementById("outside-time");
+  var outsideStat = document.getElementById("outside-stat");
+  var statusDisplay = document.getElementById("exam-status");
+
+  var examStarted = false;
+
+  var startTimestamp = null;
+  var outsideStartTimestamp = null;
+
+  var elapsedOutside = 0;
+  var leaveCount = 0;
+
+  var timerInterval = null;
+  var isOutside = false;
+
+  /*
+   * Formater une durée en heures, minutes et secondes.
+   */
+  function formatTime(milliseconds) {
+    var totalSeconds = Math.floor(milliseconds / 1000);
+
+    var hours = Math.floor(totalSeconds / 3600);
+    var minutes = Math.floor((totalSeconds % 3600) / 60);
+    var seconds = totalSeconds % 60;
+
+    return pad(hours) + ":" + pad(minutes) + ":" + pad(seconds);
+  }
+
+  function pad(number) {
+    return number < 10 ? "0" + number : String(number);
+  }
+
+  /*
+   * Temps total depuis le lancement de l'examen.
+   */
+  function getElapsedTime() {
+    if (!startTimestamp) {
+      return 0;
+    }
+
+    return Date.now() - startTimestamp;
+  }
+
+  /*
+   * Temps cumulé passé hors de la page.
+   */
+  function getOutsideTime() {
+    var total = elapsedOutside;
+
+    if (isOutside && outsideStartTimestamp !== null) {
+      total += Date.now() - outsideStartTimestamp;
+    }
+
+    return total;
+  }
+
+  /*
+   * Mettre à jour les informations affichées.
+   */
+  function updateDisplay() {
+    if (!examStarted) {
+      return;
+    }
+
+    timerDisplay.textContent = formatTime(getElapsedTime());
+    outsideDisplay.textContent = formatTime(getOutsideTime());
+    leaveDisplay.textContent = String(leaveCount);
+
+    if (isOutside) {
+      outsideStat.classList.add("warning");
+    } else {
+      outsideStat.classList.remove("warning");
+    }
+  }
+
+  /*
+   * Enregistrer une sortie de la page.
+   *
+   * Une seule sortie est comptée tant que la page
+   * reste considérée comme étant hors examen.
+   */
+  function registerLeave() {
+    if (!examStarted || isOutside) {
+      return;
+    }
+
+    isOutside = true;
+    outsideStartTimestamp = Date.now();
+    leaveCount++;
+
+    updateDisplay();
+  }
+
+  /*
+   * Enregistrer le retour sur la page.
+   */
+  function registerReturn() {
+    if (!examStarted || !isOutside) {
+      return;
+    }
+
+    elapsedOutside += Date.now() - outsideStartTimestamp;
+
+    outsideStartTimestamp = null;
+    isOutside = false;
+
+    updateDisplay();
+  }
+
+  /*
+   * Détecter le changement de visibilité de l'onglet.
+   */
+  document.addEventListener("visibilitychange", function () {
+    if (!examStarted) {
+      return;
+    }
+
+    if (document.visibilityState === "hidden") {
+      registerLeave();
+    } else if (document.visibilityState === "visible") {
+      registerReturn();
+    }
+  });
+
+  /*
+   * Détecter la perte de focus de la fenêtre.
+   * Cela complète la détection de changement d'onglet.
+   */
+  window.addEventListener("blur", function () {
+    if (!examStarted) {
+      return;
+    }
+
+    registerLeave();
+  });
+
+  /*
+   * Détecter le retour du focus.
+   */
+  window.addEventListener("focus", function () {
+    if (!examStarted) {
+      return;
+    }
+
+    if (document.visibilityState === "visible") {
+      registerReturn();
+    }
+  });
+
+  /*
+   * Démarrer l'examen.
+   */
+  startButton.addEventListener("click", function () {
+    if (examStarted) {
+      return;
+    }
+
+    examStarted = true;
+    startTimestamp = Date.now();
+
+    startButton.disabled = true;
+
+    startPanel.querySelector("h2").textContent =
+      "Examen commencé";
+
+    statusDisplay.textContent =
+      "Statut : examen en cours.";
+
+    examContent.classList.add("unlocked");
+    examContent.removeAttribute("inert");
+
+    updateDisplay();
+
+    timerInterval = window.setInterval(function () {
+      updateDisplay();
+    }, 250);
+
+    /*
+     * Détecter le cas où le document est déjà masqué
+     * au moment du lancement.
+     */
+    if (document.visibilityState === "hidden") {
+      registerLeave();
+    }
+  });
+
+  /*
+   * Actualiser une dernière fois les compteurs
+   * lorsque la page est sur le point d'être quittée.
+   */
+  window.addEventListener("pagehide", function () {
+    if (examStarted) {
+      registerLeave();
+    }
+  });
+
+})();
+</script>
+
+</body>
+</html>
